@@ -280,6 +280,21 @@
           <button class="btn btn-sm" style="background:#fff;color:#211A42;flex-shrink:0;" onclick="goto('studio')">Open Studio</button>
         </div>
       </div>
+      <div class="section" style="padding-bottom: 0;" id="tnHomeCard">
+        <div class="tn-homecard">
+          <div class="tn-hc-art" aria-hidden="true"><span>🎬</span><span>🧑‍🍳</span><span>🛍️</span></div>
+          <div class="tn-hc-txt">
+            <div class="tn-hc-eye">New · No AI · Make it yourself</div>
+            <div class="tn-hc-title">2D Cartoon Advertisement Maker</div>
+            <div class="tn-hc-sub">Create Amazing Cartoon Ads &amp; Animated Business Videos</div>
+            <div class="tn-hc-btns">
+              <button class="tn-hc-b tn-hc-main" onclick="ToonUI.hub('new')">＋ Create New Animation</button>
+              <button class="tn-hc-b" onclick="ToonUI.hub('templates')">Cartoon Video Templates</button>
+              <button class="tn-hc-b" onclick="ToonUI.hub('projects')">My Animation Projects</button>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="section" style="padding-bottom:0;">
         <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
           <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('templates')">▣<br>Templates</button>
@@ -575,6 +590,41 @@
       </div>
     </section>
 
+    <!-- ===== 2D Cartoon Advertisement Maker (manual, template-based; no AI) ===== -->
+    <section class="screen" id="screen-toon">
+      <div class="tn-top">
+        <button class="icon-btn" onclick="exitToon()" title="Back">←</button>
+        <input type="text" id="tnName" class="tn-name" maxlength="60" placeholder="Project name" value="My Cartoon Ad">
+        <div class="tn-topbtns">
+          <button class="icon-btn" id="tnUndo" title="Undo (Ctrl+Z)">↺</button>
+          <button class="icon-btn" id="tnRedo" title="Redo (Ctrl+Y)">↻</button>
+          <select id="tnAspect" class="tn-sel" title="Video shape"><option value="9:16">9:16 Vertical</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select>
+          <button class="tn-btn" id="tnPrevScene" title="Preview this scene">▶ Scene</button>
+          <button class="tn-btn" id="tnPrevAll" title="Preview the whole video">▶ Full video</button>
+          <button class="tn-btn" id="tnSave" title="Save project (Ctrl+S)">💾 Save</button>
+          <button class="tn-btn tn-primary" id="tnExport">⬇ Export</button>
+        </div>
+      </div>
+      <div class="tn-body">
+        <nav class="tn-tabs" id="tnTabs"></nav>
+        <aside class="tn-lib" id="tnLib"></aside>
+        <main class="tn-center">
+          <div class="tn-stage" id="tnStage"><canvas id="tnCanvas"></canvas></div>
+          <div class="tn-transport">
+            <button class="tn-tbtn" id="tnRewind" title="Back to start">⏮</button>
+            <button class="tn-tbtn tn-play" id="tnPlay" title="Play / pause">▶</button>
+            <span class="tn-time" id="tnTime">0.0 / 5.0 s</span>
+            <span class="tn-grow"></span>
+            <button class="tn-tbtn" id="tnZoomOut" title="Zoom timeline out">－</button>
+            <button class="tn-tbtn" id="tnZoomIn" title="Zoom timeline in">＋</button>
+            <button class="tn-tbtn tn-propsbtn" id="tnPropsBtn">⚙ Properties</button>
+          </div>
+        </main>
+        <aside class="tn-props" id="tnProps"></aside>
+      </div>
+      <div class="tn-tl" id="tnTL"></div>
+    </section>
+
     <!-- ===== Design Studio (new, standalone layer-based canvas) =====
          Separate screen and files (studio*.js / studio.css). Independent of the original poster editor. -->
     <section class="screen" id="screen-studio">
@@ -835,6 +885,8 @@
   <button class="btn btn-primary btn-block" onclick="doExport()">⬇ Download Now</button>
   <button class="btn btn-outline btn-block" style="margin-top:10px;" onclick="saveDraft()">Save as Draft</button>
 </div>
+
+<div id="tnModal" class="tn-modal"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <!-- Google Identity Services — only needed if you switch to the native Google "One Tap" /
