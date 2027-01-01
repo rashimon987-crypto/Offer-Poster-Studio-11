@@ -1,715 +1,901 @@
-:root{
-  --ink:#132420; --ink-2:#1B342D; --gold:#CC9A3C; --gold-soft:#E7C77C; --teal:#0E6E5D; --teal-2:#0A5548;
-  --coral:#E1553B; --coral-2:#C4402A; --cream:#FBF6EA; --cream-2:#F3ECDA; --paper:#FFFDF8;
-  --ink-text:#152420; --muted:#5B6E67; --line:rgba(19,36,32,0.10);
-  --shadow-1:0 1px 2px rgba(19,36,32,0.06); --shadow-2:0 8px 24px rgba(19,36,32,0.14); --shadow-3:0 20px 60px rgba(19,36,32,0.28);
-  --font-display:'Fraunces', serif; --font-body:'Manrope', sans-serif; --font-ml:'Noto Sans Malayalam','Manrope', sans-serif;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-html,body{margin:0;padding:0;}
-body{font-family:var(--font-body);background:var(--cream);color:var(--ink-text);min-height:100vh;-webkit-font-smoothing:antialiased;}
-img{max-width:100%;display:block;} button{font-family:inherit;cursor:pointer;} input,select,textarea{font-family:inherit;} a{text-decoration:none;color:inherit;}
-#app{max-width:560px;margin:0 auto;min-height:100vh;position:relative;background:var(--cream);padding-bottom:78px;}
-.screen{display:none;} .screen.active{display:block;animation:fadeIn .3s ease;}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
-.topbar{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;background:rgba(251,246,234,0.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--font-display);font-weight:700;font-size:19px;color:var(--ink);}
-.brand .mark{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,var(--gold),var(--coral));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-family:var(--font-display);}
-.icon-btn{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;color:var(--ink);}
-.icon-btn:disabled{opacity:.35;pointer-events:none;}
-.avatar-chip{width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,var(--teal),var(--teal-2));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:var(--font-display);}
-.hero{position:relative;padding:26px 18px 20px;background:radial-gradient(120% 100% at 20% 0%, #1c3a32 0%, var(--ink) 60%);color:var(--cream);overflow:hidden;}
-.hero-eyebrow{font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--gold-soft);background:rgba(231,199,124,0.12);padding:6px 12px;border-radius:99px;border:1px solid rgba(231,199,124,0.3);}
-.hero h1{font-family:var(--font-display);font-weight:700;font-size:30px;line-height:1.1;margin:14px 0 8px;}
-.hero h1 em{font-style:italic;color:var(--gold-soft);font-weight:600;}
-.hero p{font-size:14px;color:rgba(251,246,234,0.72);margin:0 0 18px;max-width:38ch;}
-.hero-cta{display:flex;gap:10px;}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:14px;border:none;font-weight:700;font-size:14px;}
-.btn:active{transform:scale(0.96);} .btn:disabled{opacity:.5;pointer-events:none;}
-.btn-primary{background:linear-gradient(135deg,var(--coral),var(--coral-2));color:#fff;}
-.btn-gold{background:linear-gradient(135deg,var(--gold),#B8842E);color:#1c1204;}
-.btn-ghost{background:rgba(251,246,234,0.1);color:var(--cream);border:1px solid rgba(251,246,234,0.28);}
-.btn-outline{background:transparent;border:1.5px solid var(--ink);color:var(--ink);}
-.btn-block{width:100%;} .btn-sm{padding:8px 14px;font-size:13px;border-radius:11px;}
-.section{padding:20px 18px 6px;} .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px;}
-.section-head h2{font-family:var(--font-display);font-size:19px;margin:0;} .section-head .see-all{font-size:12px;font-weight:700;color:var(--teal);}
-.hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 18px 14px;margin:0 -18px;}
-.hscroll::-webkit-scrollbar{display:none;}
-.tcard{flex:0 0 auto;width:150px;border-radius:16px;overflow:hidden;background:var(--paper);box-shadow:var(--shadow-1);border:1px solid var(--line);position:relative;}
-.tcard .thumb{height:190px;position:relative;display:flex;align-items:flex-end;background-size:cover;background-position:center;}
-.tcard .thumb::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,0.55) 100%);}
-.tcard .thumb .badge{position:absolute;top:8px;left:8px;font-size:9.5px;font-weight:800;background:rgba(255,255,255,0.92);color:var(--ink);padding:4px 8px;border-radius:7px;text-transform:uppercase;}
-.tcard .thumb .lockbadge{position:absolute;inset:0;background:rgba(19,36,32,0.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;z-index:2;}
-.tcard .fav{position:absolute;bottom:8px;right:8px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.9);border:none;font-size:12px;z-index:2;}
-.tcard .tlabel{position:relative;color:#fff;font-family:var(--font-display);font-weight:700;font-size:13.5px;padding:10px;}
-.tcard .meta{padding:8px 10px 10px;} .tcard .meta .cat{font-size:10px;color:var(--muted);font-weight:600;margin-bottom:6px;}
-.tcard .use-btn{width:100%;padding:7px;border-radius:9px;background:var(--ink);color:var(--cream);font-size:11px;font-weight:700;border:none;}
-.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px 14px;} .tgrid .tcard{width:100%;}
-.pill-row{display:flex;gap:8px;overflow-x:auto;padding:0 18px 4px;margin:0 -18px;} .pill-row::-webkit-scrollbar{display:none;}
-.pill{flex:0 0 auto;padding:9px 14px;border-radius:99px;font-size:12px;font-weight:700;background:var(--paper);border:1px solid var(--line);white-space:nowrap;}
-.pill.active{background:var(--ink);color:var(--cream);border-color:var(--ink);}
-.cat-tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:0 18px 6px;}
-.cat-tile .ic{width:54px;height:54px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:22px;background:var(--paper);border:1px solid var(--line);margin:0 auto 6px;}
-.cat-tile span{font-size:10px;font-weight:700;text-align:center;display:block;}
-.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:50;max-width:560px;margin:0 auto;background:rgba(251,246,234,0.92);backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-around;padding:9px 6px calc(9px + env(safe-area-inset-bottom));}
-.nav-item{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:10px;font-weight:700;}
-.nav-item.active{color:var(--teal);} .nav-item svg{width:21px;height:21px;}
-.fab{position:absolute;top:-26px;left:50%;transform:translateX(-50%);width:54px;height:54px;border-radius:18px;background:linear-gradient(135deg,var(--coral),var(--coral-2));display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:0 10px 24px rgba(225,85,59,0.45);border:3px solid var(--cream);}
-.auth-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:32px 24px;background:radial-gradient(130% 90% at 50% -10%, #1c3a32 0%, var(--ink) 65%);}
-.auth-card{background:var(--paper);border-radius:26px;padding:28px 24px 24px;box-shadow:var(--shadow-3);}
-.auth-logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,var(--gold),var(--coral));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:800;font-size:19px;margin:0 auto;}
-.auth-title{font-family:var(--font-display);font-size:23px;font-weight:700;text-align:center;margin:14px 0 4px;}
-.auth-sub{text-align:center;color:var(--muted);font-size:13px;margin:0 0 20px;}
-.field{margin-bottom:14px;} .field label{display:block;font-size:12px;font-weight:700;margin-bottom:6px;}
-.field input,.field select,.field textarea{width:100%;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--cream);font-size:14.5px;outline:none;}
-.error-text{color:var(--coral-2);font-size:11.5px;margin-top:5px;font-weight:600;}
-.auth-switch{text-align:center;font-size:13px;color:var(--muted);margin-top:16px;} .auth-switch a{color:var(--teal);font-weight:700;}
-.auth-tabs{display:flex;background:var(--cream);border-radius:12px;padding:4px;margin-bottom:18px;}
-.auth-tab{flex:1;text-align:center;padding:9px;border-radius:9px;font-size:13px;font-weight:700;color:var(--muted);}
-.auth-tab.active{background:var(--paper);color:var(--ink);}
-#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;z-index:200;opacity:0;pointer-events:none;transition:all .28s;max-width:80%;text-align:center;}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
-.overlay{position:fixed;inset:0;background:rgba(19,36,32,0.55);z-index:100;opacity:0;pointer-events:none;transition:opacity .2s;}
-.overlay.show{opacity:1;pointer-events:auto;}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--paper);border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom));z-index:101;transform:translateY(100%);transition:transform .3s cubic-bezier(.2,.8,.2,1);max-height:85vh;overflow-y:auto;}
-.sheet.show{transform:translateY(0);}
-.sheet-handle{width:36px;height:4px;background:var(--line);border-radius:99px;margin:0 auto 14px;}
-.sheet-title{font-family:var(--font-display);font-size:18px;font-weight:700;margin:0 0 14px;}
-.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 18px 4px;}
-.stat-card{background:var(--paper);border-radius:16px;padding:14px 12px;border:1px solid var(--line);text-align:center;}
-.stat-card .num{font-family:var(--font-display);font-size:20px;font-weight:700;} .stat-card .lbl{font-size:9.5px;color:var(--muted);font-weight:700;text-transform:uppercase;}
-.plan-card{margin:0 18px 16px;padding:16px;border-radius:16px;background:linear-gradient(135deg,var(--ink),#1c3a32);color:#fff;}
-.plan-card .row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12.5px;color:rgba(255,255,255,0.75);}
-.plan-card .planname{font-family:var(--font-display);font-size:19px;font-weight:700;color:var(--gold-soft);}
-.poster-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px;}
-.poster-item{border-radius:14px;overflow:hidden;background:var(--paper);border:1px solid var(--line);}
-.poster-item .pv{height:170px;background-size:cover;background-position:center;} .poster-item .pinfo{padding:9px 10px 11px;font-size:11px;color:var(--muted);font-weight:600;}
-.empty-state{text-align:center;padding:44px 24px;color:var(--muted);} .empty-state .ic{font-size:34px;margin-bottom:10px;}
-.empty-state h3{font-family:var(--font-display);color:var(--ink);margin:0 0 6px;}
-/* Editor */
-.editor-shell{background:var(--ink);min-height:100vh;color:var(--cream);}
-.editor-top{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid rgba(251,246,234,0.14);position:sticky;top:0;background:var(--ink);z-index:30;gap:8px;}
-.editor-top .title{font-size:12px;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.limit-banner{margin:0 14px 12px;padding:10px 13px;border-radius:12px;background:rgba(225,85,59,0.12);border:1px solid rgba(225,85,59,0.28);font-size:11.5px;color:var(--gold-soft);display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.limit-banner button{font-size:11px;font-weight:800;color:var(--coral);background:#fff;padding:6px 10px;border-radius:8px;border:none;}
-.canvas-stage{display:flex;justify-content:center;align-items:center;padding:14px;}
-.canvas-frame{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow-3);border:1px solid rgba(251,246,234,0.14);max-width:100%;transition:transform .18s;}
-#posterCanvas{display:block;max-width:100%;height:auto;touch-action:none;}
-.canvas-hint{text-align:center;font-size:10.5px;color:rgba(251,246,234,0.45);padding:0 20px 8px;}
-.editor-tabs{display:flex;gap:6px;padding:4px 14px 12px;overflow-x:auto;} .editor-tabs::-webkit-scrollbar{display:none;}
-.etab{flex:0 0 auto;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:700;background:rgba(251,246,234,0.06);color:rgba(251,246,234,0.65);}
-.etab.active{background:var(--paper);color:var(--ink);}
-.editor-panel{background:var(--paper);border-radius:22px 22px 0 0;padding:18px 16px 24px;color:var(--ink-text);min-height:200px;}
-.panel-block{display:none;} .panel-block.active{display:block;}
-.slot-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px;}
-.slot-thumb{aspect-ratio:1;border-radius:10px;background:var(--cream);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative;font-size:18px;color:var(--muted);}
-.slot-thumb img{width:100%;height:100%;object-fit:cover;}
-.logo-upload{width:64px;height:64px;border-radius:50%;background:var(--cream);border:1.5px dashed var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:20px;color:var(--muted);margin-bottom:12px;}
-.logo-upload img{width:100%;height:100%;object-fit:cover;}
-.swatch-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;} .swatch{width:34px;height:34px;border-radius:10px;border:2px solid transparent;}
-.swatch.active{border-color:var(--ink);}
-.font-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
-.font-chip{padding:9px 13px;border-radius:11px;border:1.5px solid var(--line);font-size:12px;font-weight:700;background:var(--cream);}
-.font-chip.active{border-color:var(--teal);color:var(--teal);background:rgba(14,110,93,0.07);}
-.sticker-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
-.sticker-item{aspect-ratio:1;border-radius:10px;background:var(--cream);border:1.5px solid var(--line);overflow:hidden;}
-.ml-chip{font-family:var(--font-ml);padding:8px 12px;border-radius:10px;background:var(--cream-2);border:1px solid var(--line);font-size:12.5px;font-weight:600;}
-.sticker-item img{width:100%;height:100%;object-fit:contain;background:#fff;}
-.sticker-controls{display:flex;flex-wrap:wrap;gap:8px;} .sticker-controls .btn{flex:1;min-width:100px;}
-.zoom-row{display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px 6px;}
-.zoom-row span{font-size:11px;font-weight:700;color:rgba(251,246,234,0.7);min-width:38px;text-align:center;}
-.divider{height:8px;background:var(--cream-2);margin:16px -16px;}
-.footer-note{text-align:center;font-size:11px;color:var(--muted);padding:24px 24px 8px;}
-@media(min-width:420px){.hero h1{font-size:34px;}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Offer Poster Studio – Offer Poster Maker for Indian Businesses</title>
+<meta name="description" content="Create professional offer posters in minutes for supermarkets, shops, restaurants and businesses across India. Design, download and share promotional posters in English and Malayalam — free to start.">
+<meta name="keywords" content="offer poster maker, offer poster maker india, free offer poster maker, business poster maker, shop poster maker, sale poster maker, poster design app, supermarket offer poster, restaurant offer poster, clothing sale poster, jewellery offer poster, grocery offer poster, mobile shop offer poster, festival poster maker, whatsapp poster maker, instagram poster maker, facebook poster maker, malayalam poster maker, indian business poster maker, discount poster template, shop offer banner design, festival offer poster, Kerala poster maker, WhatsApp offer poster maker">
+<meta property="og:title" content="Offer Poster Studio – Offer Poster Maker for Indian Businesses">
+<meta property="og:description" content="Create professional offer posters in minutes for supermarkets, shops, restaurants and businesses across India. Free to start, in English and Malayalam.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.offerposterstudio.in">
+<meta property="og:site_name" content="Offer Poster Studio">
+<meta name="theme-color" content="#0E6E5D">
+<script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;});</script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Poster Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Bowlby+One+SC&family=Bungee&family=Bungee+Shade&family=Chango&family=Coiny&family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700;9..144,900&family=Luckiest+Guy&family=Lilita+One&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&family=Baloo+Chettan+2:wght@400;500;600;700;800&family=Manjari:wght@400;700&family=Chilanka&family=Gayathri:wght@400;700&family=Noto+Serif+Malayalam:wght@400;600;700&family=Suranna&family=Uroob&family=Paytone+One&family=Righteous&family=Russo+One&family=Titan+One&family=Baloo+2:wght@400;500;600;700;800&family=Yatra+One&family=Kalam:wght@400;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Baloo+Da+2:wght@400;500;600;700;800&family=Galada&family=Noto+Sans+Bengali:wght@400;600;700&family=Baloo+Paaji+2:wght@400;500;600;700;800&family=Mukta+Mahee:wght@400;700&family=Noto+Sans+Gurmukhi:wght@400;600;700&family=Baloo+Bhai+2:wght@400;500;600;700;800&family=Rasa:wght@400;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Baloo+Bhaina+2:wght@400;500;600;700;800&family=Utsaah&family=Noto+Sans+Oriya:wght@400;600;700&family=Baloo+Thambi+2:wght@400;500;600;700;800&family=Kavivanar&family=Noto+Sans+Tamil:wght@400;600;700&family=Baloo+Tammudu+2:wght@400;500;600;700;800&family=Mallanna&family=Noto+Sans+Telugu:wght@400;600;700&family=Baloo+Tamma+2:wght@400;500;600;700;800&family=Hubballi&family=Noto+Sans+Kannada:wght@400;600;700&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Gulzar&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
 
-/* ======================================================================
-   DESKTOP / SaaS-SITE LAYER — purely additive.
-   Everything above this line is the original mobile app CSS, untouched.
-   Nothing below overrides anything below the 1024px breakpoint, so the
-   mobile "app-like" experience is exactly what it was before.
-   ====================================================================== */
+  <nav class="desktop-navbar" id="desktopNavbar">
+    <div class="navbar-inner">
+      <div class="brand"><div class="mark">OP</div>Offer Poster Studio</div>
+      <div class="nav-links">
+        <a onclick="handleNavHome()">Home</a>
+        <a onclick="handleNavTemplates()">Templates</a>
+        <a onclick="handleNavFeatures()">Features</a>
+        <a onclick="handleNavPricing()">Pricing</a>
+        <a onclick="handleNavContact()">Contact</a>
+        <a onclick="handleNavCreate()">Create Poster</a>
+      </div>
+      <div class="nav-cta" id="navCtaArea"></div>
+    </div>
+  </nav>
 
-/* Landing page (shown to logged-out visitors) needs to look good stand-alone
-   on mobile too, since it's the very first screen a phone visitor sees. */
-.landing-header{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;background:rgba(251,246,234,0.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;}
-.free-demo-card{margin:18px;padding:26px 22px;border-radius:22px;background:linear-gradient(135deg,var(--teal),var(--teal-2));color:#fff;text-align:center;box-shadow:var(--shadow-2);}
-.free-demo-card h2{font-family:var(--font-display);font-size:21px;margin:0 0 8px;}
-.free-demo-card p{opacity:.85;margin:0 0 16px;font-size:13.5px;}
-.features-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px;}
-.feature-card{background:var(--paper);border-radius:16px;padding:16px 14px;border:1px solid var(--line);box-shadow:var(--shadow-1);}
-.feature-card .fic{font-size:24px;margin-bottom:8px;}
-.feature-card h3{font-family:var(--font-display);font-size:14.5px;margin:0 0 4px;}
-.feature-card p{font-size:11.5px;color:var(--muted);margin:0;line-height:1.4;}
-.pricing-section{padding:0 18px;}
-.pricing-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px;}
-.pricing-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-1);}
-.pricing-card.featured{border-color:var(--gold);box-shadow:0 10px 24px rgba(204,154,60,0.2);position:relative;}
-.pricing-card.selected{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal);}
-.pricing-card.featured::before{content:'MOST POPULAR';position:absolute;top:-11px;right:16px;background:var(--gold);color:#1c1204;font-size:9.5px;font-weight:800;padding:4px 10px;border-radius:99px;letter-spacing:.04em;}
-.pricing-card .pname{font-family:var(--font-display);font-size:19px;font-weight:700;}
-.pricing-card .pprice{font-size:28px;font-weight:800;margin:8px 0;color:var(--ink);}
-.pricing-card .pprice span{font-size:13px;font-weight:600;color:var(--muted);}
-.pricing-card ul{list-style:none;padding:0;margin:14px 0;font-size:13px;color:var(--muted);}
-.pricing-card li{padding:5px 0;padding-left:22px;position:relative;}
-.pricing-card li::before{content:'✓';position:absolute;left:0;color:var(--teal);font-weight:800;}
-.site-footer{margin-top:8px;background:var(--ink);color:rgba(251,246,234,.72);padding:32px 18px 20px;}
-.site-footer h4{color:#fff;font-family:var(--font-display);margin:0 0 10px;font-size:16px;}
-.site-footer p.tagline{font-size:12.5px;opacity:.8;margin:0 0 18px;max-width:40ch;}
-.site-footer .foot-links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-bottom:18px;}
-.site-footer .foot-links a{color:rgba(251,246,234,.8);font-size:12.5px;cursor:pointer;}
-.site-footer .foot-links a:hover{color:var(--gold-soft);}
-.site-footer .foot-bottom{padding-top:14px;border-top:1px solid rgba(251,246,234,.14);font-size:11.5px;text-align:center;color:rgba(251,246,234,.5);}
-.desktop-navbar{display:none;}
+  <section class="screen" id="screen-auth">
+    <div class="auth-wrap">
+      <div class="auth-card">
+        <div class="auth-logo"><div class="mark">OP</div></div>
+        <h1 class="auth-title" id="authTitle">Welcome back</h1>
+        <p class="auth-sub" id="authSub">Sign in to keep making posters that sell.</p>
 
-/* These app-facing blocks only appear once you scroll to the bottom of the
-   logged-in Home tab on a WIDE screen — kept out of the compact mobile Home
-   entirely so the phone app experience stays exactly as it was. */
-.desktop-extra-sections{display:none;}
+        <button class="btn btn-outline btn-block" style="margin-bottom:14px;display:flex;align-items:center;justify-content:center;gap:10px;" onclick="signInWithGoogle()">
+          <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.6-6 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l6-6C34.5 5.1 29.6 3 24 3 12.4 3 3 12.4 3 24s9.4 21 21 21 21-9.4 21-21c0-1.2-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.5 15.9 18.9 13 24 13c3.1 0 5.8 1.1 8 3l6-6C34.5 5.1 29.6 3 24 3 16.3 3 9.7 7.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 45c5.5 0 10.3-1.8 13.7-4.9l-6.3-5.3C29.5 36.5 26.9 37.5 24 37.5c-5.3 0-9.7-3.4-11.3-8l-6.6 5.1C9.6 40.6 16.3 45 24 45z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.3 5.3C40.9 36.4 45 30.8 45 24c0-1.2-.1-2.4-.4-3.5z"/></svg>
+          Continue with Google
+        </button>
+        <div style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:6px;">
+          <a href="#" style="color:var(--teal);font-weight:700;" onclick="toggleEmailAuthForm();return false;" id="emailToggleLink">Sign in with email instead</a>
+        </div>
 
-body.desktop-view{background:var(--cream-2);}
-body.desktop-view #app{max-width:1280px;padding-bottom:0;}
-body.desktop-view .bottomnav{display:none !important;}
-body.desktop-view .topbar{display:none;}
-body.desktop-view .landing-header{display:none;}
+        <div id="emailAuthForm" style="display:none;">
+          <div class="auth-tabs">
+            <div class="auth-tab active" id="tabLogin" onclick="setAuthMode('login')">Log In</div>
+            <div class="auth-tab" id="tabSignup" onclick="setAuthMode('signup')">Sign Up</div>
+          </div>
+          <div id="signupExtra" style="display:none;">
+            <div class="field"><label>Shop / Business name</label><input type="text" id="signupShop" placeholder="e.g. Anand Supermarket"></div>
+          </div>
+          <div class="field"><label>Email</label><input type="email" id="authEmail" placeholder="you@shop.com"></div>
+          <div class="field"><label>Password</label><input type="password" id="authPassword" placeholder="••••••••">
+            <div style="text-align:right;margin-top:6px;"><a href="#" style="font-size:12px;color:var(--teal);font-weight:700;" onclick="openForgot();return false;">Forgot password?</a></div>
+          </div>
+          <div id="authError" class="error-text" style="display:none;margin-bottom:10px;"></div>
+          <button class="btn btn-primary btn-block" onclick="submitAuth()" id="authSubmitBtn">Log In</button>
+          <div class="auth-switch" id="authSwitchText">New here? <a href="#" onclick="setAuthMode('signup');return false;">Create an account</a></div>
+        </div>
+      </div>
+      <p class="footer-note" style="color:rgba(251,246,234,0.55);">Offer Poster Studio · Made for Indian Businesses</p>
+    </div>
+  </section>
 
-body.desktop-view .desktop-navbar{display:block;position:sticky;top:0;z-index:70;width:100%;background:rgba(251,246,234,0.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);}
-body.desktop-view .desktop-navbar .navbar-inner{max-width:1280px;margin:0 auto;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;gap:24px;}
-body.desktop-view .desktop-navbar .nav-links{display:flex;gap:30px;align-items:center;}
-body.desktop-view .desktop-navbar .nav-links a{font-size:14.5px;font-weight:700;color:var(--ink);cursor:pointer;}
-body.desktop-view .desktop-navbar .nav-links a:hover{color:var(--teal);}
-body.desktop-view .desktop-navbar .nav-cta{display:flex;gap:10px;align-items:center;}
+  <section class="screen" id="screen-landing">
+    <div class="landing-header">
+      <div class="brand"><div class="mark">OP</div>Offer Poster Studio</div>
+      <button class="btn btn-primary btn-sm" onclick="showAuth();setAuthMode('login')">Login</button>
+    </div>
 
-body.desktop-view .hero{display:flex;align-items:center;gap:56px;padding:72px 40px;border-radius:0;margin:0;}
-body.desktop-view .hero-copy{flex:1;max-width:600px;}
-body.desktop-view .hero h1{font-size:48px;}
-body.desktop-view .hero p{font-size:17px;max-width:48ch;}
-body.desktop-view .hero-cta{gap:14px;}
-body.desktop-view .hero-preview{flex:1;display:flex;justify-content:center;}
-body.desktop-view .hero-preview .mock-poster{width:340px;border-radius:22px;box-shadow:var(--shadow-3);overflow:hidden;border:1px solid rgba(251,246,234,0.25);}
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="hero-eyebrow">⚡ Ready in under 60 seconds</span>
+        <h1>Create Stunning <em>Offer Posters</em> in Minutes</h1>
+        <p>India's easy offer poster maker for supermarkets, shops, restaurants and businesses — in English and Malayalam.</p>
+        <div class="hero-cta">
+          <button class="btn btn-gold" onclick="showAuth();setAuthMode('signup')">Create Your Poster</button>
+          <button class="btn btn-ghost" onclick="scrollToSection('landingTemplatesSection')">Explore Templates</button>
+        </div>
+      </div>
+      <div class="hero-preview">
+        <div class="mock-poster">
+          <img src="https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&q=70" alt="Sample supermarket offer poster preview" style="width:100%;display:block;">
+        </div>
+      </div>
+    </div>
 
-body.desktop-view .free-demo-card{max-width:1280px;margin:32px auto;padding:36px 48px;border-radius:26px;display:flex;align-items:center;justify-content:space-between;gap:24px;text-align:left;}
-body.desktop-view .free-demo-card h2{font-size:26px;}
-body.desktop-view .free-demo-card p{margin:0;max-width:44ch;}
+    <div class="free-demo-card">
+      <div>
+        <h2>Create Your First Poster FREE</h2>
+        <p>Try Offer Poster Studio and create your first promotional poster for free.</p>
+      </div>
+      <button class="btn btn-gold" onclick="showAuth();setAuthMode('signup')">Get Started Free</button>
+    </div>
 
-body.desktop-view .section{padding:56px 40px 8px;}
-body.desktop-view .section > .section-head, body.desktop-view .section-head{max-width:1280px;margin:0 auto 16px;}
-body.desktop-view .section-head h2{font-size:27px;}
+    <div class="section" id="featuresSection">
+      <div class="section-head"><h2>Why Offer Poster Studio</h2></div>
+      <div class="features-grid" id="landingFeaturesGrid"></div>
+    </div>
 
-body.desktop-view .features-grid{grid-template-columns:repeat(4,1fr);gap:22px;max-width:1280px;margin:0 auto;padding:8px 40px 8px;}
-body.desktop-view .feature-card{padding:24px 20px;border-radius:18px;}
-body.desktop-view .feature-card .fic{font-size:30px;}
-body.desktop-view .feature-card h3{font-size:16.5px;}
-body.desktop-view .feature-card p{font-size:12.5px;}
+    <div class="section" id="landingTemplatesSection">
+      <div class="section-head"><h2>Popular Templates</h2></div>
+      <div class="cat-tiles" id="landingCatGrid" style="padding:0 18px;"></div>
+    </div>
 
-body.desktop-view .cat-tiles{grid-template-columns:repeat(6,1fr);max-width:1280px;margin:0 auto;padding:0 40px 8px;}
-body.desktop-view .hscroll{max-width:1280px;margin:0 auto;padding:2px 40px 20px;flex-wrap:wrap;overflow:visible;}
-body.desktop-view .tcard{width:230px;}
+    <div class="section" id="landingFestivalSection">
+      <div class="section-head"><h2>Indian Festival Templates</h2></div>
+      <div class="cat-tiles" id="landingFestivalGrid" style="padding:0 18px;"></div>
+    </div>
 
-body.desktop-view .pricing-section{max-width:1280px;margin:0 auto;padding:8px 40px 8px;}
-body.desktop-view .pricing-grid{grid-template-columns:repeat(3,1fr);gap:22px;}
-body.desktop-view .pricing-card{padding:30px 26px;}
+    <div class="section pricing-section" id="pricingSection">
+      <div class="section-head"><h2>Simple, Transparent Pricing</h2></div>
+      <div class="pricing-grid" id="landingPricingGrid"></div>
+    </div>
 
-body.desktop-view .site-footer{padding:48px 40px 24px;}
-body.desktop-view .site-footer .foot-inner{max-width:1280px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:36px;}
-body.desktop-view .site-footer .foot-links{flex-direction:column;gap:8px;}
+    <div class="site-footer" id="landingFooter"></div>
+  </section>
 
-body.desktop-view .desktop-extra-sections{display:block;}
+  <!-- Public pages: reachable from the desktop navbar / footer links, regardless of
+       login state, without leaving this single HTML file. -->
+  <section class="screen" id="screen-pub-templates">
+    <div class="pub-header"><button class="back-btn" onclick="closePublicScreen()">←</button><div class="brand"><div class="mark">OP</div>Offer Poster Studio</div></div>
+    <div class="section" style="padding-top:22px;">
+      <div class="section-head"><h2>Popular Templates</h2><p style="color:var(--muted);font-size:13px;margin-top:6px;">Pick a template, drop in your own photos and prices.</p></div>
+      <div class="cat-tiles" id="pubTemplatesGrid" style="padding:0 18px;"></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2>Indian Festival Templates</h2></div>
+      <div class="cat-tiles" id="pubFestivalGrid" style="padding:0 18px;"></div>
+    </div>
+    <div class="free-demo-card" style="margin-top:8px;">
+      <div><h2>Don't see what you need?</h2><p>Start from a blank canvas and build your own layout in the editor.</p></div>
+      <button class="btn btn-gold" onclick="handleNavCreate()">Create Blank Poster</button>
+    </div>
+    <div class="site-footer" id="pubTemplatesFooter"></div>
+  </section>
 
-/* Keep the poster editor centered and comfortable instead of pinned to a
-   phone-width column on a big monitor — editor itself is unchanged. */
-body.desktop-view .editor-shell{max-width:640px;margin:0 auto;}
+  <section class="screen" id="screen-pub-features">
+    <div class="pub-header"><button class="back-btn" onclick="closePublicScreen()">←</button><div class="brand"><div class="mark">OP</div>Offer Poster Studio</div></div>
+    <div class="section" style="padding-top:22px;">
+      <div class="section-head"><h2>Everything you need to design offers fast</h2><p style="color:var(--muted);font-size:13px;margin-top:6px;">Built specifically for shops and supermarkets.</p></div>
+      <div class="features-grid" id="pubFeaturesGrid"></div>
+    </div>
+    <div class="site-footer" id="pubFeaturesFooter"></div>
+  </section>
 
-/* The view-mode toggle: always visible, lets you flip between the mobile app
-   layout and the desktop site layout regardless of your actual screen width —
-   this is how you preview the desktop design from a phone. */
-.legal-body{max-width:760px;margin:0 auto;padding:8px 18px 60px;font-size:14px;line-height:1.75;color:var(--ink-text);}
-.legal-body h2{font-family:var(--font-display);font-size:18px;margin:26px 0 10px;}
-.legal-body p, .legal-body li{color:#33413c;}
-.legal-body ul{padding-left:20px;}
-.pub-header{display:flex;align-items:center;gap:12px;padding:16px 18px;background:rgba(251,246,234,0.9);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:40;}
-.pub-header .back-btn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--paper);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
-body.desktop-view .pub-header{display:none;}
-#viewModeToggle{position:fixed;right:14px;bottom:88px;z-index:90;padding:10px 16px;border-radius:99px;border:none;background:var(--ink);color:var(--cream);font-size:12px;font-weight:700;box-shadow:var(--shadow-2);cursor:pointer;}
-body.desktop-view #viewModeToggle{bottom:20px;}
+  <section class="screen" id="screen-pub-pricing">
+    <div class="pub-header"><button class="back-btn" onclick="closePublicScreen()">←</button><div class="brand"><div class="mark">OP</div>Offer Poster Studio</div></div>
+    <div class="section pricing-section" style="padding-top:22px;">
+      <div class="section-head"><h2>Simple, Transparent Pricing</h2><p style="color:var(--muted);font-size:13px;margin-top:6px;">Start free. Upgrade anytime for unlimited downloads.</p></div>
+      <div class="pricing-grid" id="pubPricingGrid"></div>
+    </div>
+    <div class="section">
+      <div class="section-head"><h2>Frequently Asked</h2></div>
+      <div style="max-width:1280px;margin:0 auto;padding:0 18px;display:grid;gap:12px;">
+        <div class="pricing-card"><h3 style="font-family:var(--font-display);margin:0 0 8px;font-size:15px;">Can I cancel anytime?</h3><p style="color:var(--muted);font-size:13px;margin:0;">Yes — Premium and Business are simple monthly plans with no long-term lock-in.</p></div>
+        <div class="pricing-card"><h3 style="font-family:var(--font-display);margin:0 0 8px;font-size:15px;">How do I pay?</h3><p style="color:var(--muted);font-size:13px;margin:0;">Payments are made through Razorpay (card, UPI, netbanking or wallet). Your plan activates once the payment is verified.</p></div>
+      </div>
+    </div>
+    <div class="site-footer" id="pubPricingFooter"></div>
+  </section>
 
-/* ############ DESIGN STUDIO (new) styles ############ */
+  <section class="screen" id="screen-pub-contact">
+    <div class="pub-header"><button class="back-btn" onclick="closePublicScreen()">←</button><div class="brand"><div class="mark">OP</div>Offer Poster Studio</div></div>
+    <div class="section" style="padding-top:22px;">
+      <div class="section-head"><h2>Contact Us</h2><p style="color:var(--muted);font-size:13px;margin-top:6px;">We're happy to help with your account, plan or poster.</p></div>
+      <div style="max-width:1280px;margin:0 auto;padding:0 18px;display:grid;gap:14px;">
+        <div class="pricing-card">
+          <h3 style="font-family:var(--font-display);margin:0 0 8px;font-size:17px;">💬 WhatsApp Support</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px;">The fastest way to reach us — usually a reply within a few hours.</p>
+          <a href="https://wa.me/919526605590" target="_blank" class="btn btn-block" style="background:#25D366;color:#fff;">Message us on WhatsApp</a>
+        </div>
+        <div class="pricing-card">
+          <h3 style="font-family:var(--font-display);margin:0 0 8px;font-size:17px;">🧾 Account &amp; Billing</h3>
+          <p style="color:var(--muted);font-size:13.5px;margin:0 0 14px;">For plan upgrades or billing questions, sign in and use the Studio tab.</p>
+          <button class="btn btn-outline btn-block" onclick="handleNavHome()">Go to My Studio</button>
+        </div>
+      </div>
+    </div>
+    <div class="site-footer" id="pubContactFooter"></div>
+  </section>
 
-/* ===== Design Studio (Phase 1) =====
-   Scoped entirely to #screen-studio. Reuses design tokens (--ink, --teal, --cream, etc.)
-   and a few shared classes (.swatch, .swatch-row, .btn, .icon-btn) already defined in
-   style.css, but every new class here is prefixed `studio-` so nothing collides with or
-   overrides the existing poster editor's styles. */
+  <section class="screen" id="screen-pub-privacy">
+    <div class="pub-header"><button class="back-btn" onclick="closePublicScreen()">←</button><div class="brand"><div class="mark">OP</div>Offer Poster Studio</div></div>
+    <div class="legal-body">
+      <h1 style="font-family:var(--font-display);font-size:24px;margin:20px 0 4px;">Privacy Policy</h1>
+      <p style="color:var(--muted);font-size:12.5px;margin:0 0 10px;">Last updated: 2026</p>
+      <p>Offer Poster Studio ("we", "us") provides a poster-design tool for shops and businesses. This page explains what information we collect and how it is used.</p>
+      <h2>Information we collect</h2>
+      <ul>
+        <li>Account details you provide: email address, password (securely handled by our authentication provider), and shop/business name.</li>
+        <li>Content you create: uploaded product photos, logos, poster text and saved poster drafts.</li>
+        <li>Payment details you submit for plan upgrades: UPI transaction ID and, if provided, a payment screenshot — used only to verify and activate your plan.</li>
+        <li>Basic usage data such as download counts, needed to enforce plan limits.</li>
+      </ul>
+      <h2>How we use your information</h2>
+      <ul>
+        <li>To provide the poster editor, save your drafts, and let you download your posters.</li>
+        <li>To activate and manage your subscription plan.</li>
+        <li>To respond to support requests you send us.</li>
+      </ul>
+      <h2>Data storage</h2>
+      <p>Your account data, uploaded images and poster drafts are stored securely with our backend provider (Supabase). We do not sell your personal data to third parties.</p>
+      <h2>Your choices</h2>
+      <p>You can edit your business profile at any time from the app. To request deletion of your account and associated data, contact us via the Contact page.</p>
+      <h2>Contact</h2>
+      <p>Questions about this policy can be sent to us via <a onclick="showPublicScreen('contact')" style="color:var(--teal);font-weight:700;cursor:pointer;">our contact page</a>.</p>
+    </div>
+    <div class="site-footer" id="pubPrivacyFooter"></div>
+  </section>
 
-#screen-studio{
-  position:fixed; inset:0; z-index:60; background:var(--cream-2);
-  display:none; flex-direction:column; max-width:560px; margin:0 auto;
-}
-#screen-studio.active{ display:flex; }
-body.desktop-view #screen-studio{ max-width:100%; }
+  <section class="screen" id="screen-pub-terms">
+    <div class="pub-header"><button class="back-btn" onclick="closePublicScreen()">←</button><div class="brand"><div class="mark">OP</div>Offer Poster Studio</div></div>
+    <div class="legal-body">
+      <h1 style="font-family:var(--font-display);font-size:24px;margin:20px 0 4px;">Terms &amp; Conditions</h1>
+      <p style="color:var(--muted);font-size:12.5px;margin:0 0 10px;">Last updated: 2026</p>
+      <p>By creating an account or using Offer Poster Studio, you agree to the following terms.</p>
+      <h2>Using the service</h2>
+      <ul>
+        <li>You must provide accurate account information and are responsible for your account's security.</li>
+        <li>You agree not to upload content that is illegal, infringing, or that you do not have the right to use.</li>
+        <li>Free plan usage limits (such as daily downloads) apply as shown in the app and may change from time to time.</li>
+      </ul>
+      <h2>Your content</h2>
+      <p>You retain ownership of the photos, logos and text you upload. By uploading content, you confirm you have the right to use it in your posters.</p>
+      <h2>Plans and payment</h2>
+      <ul>
+        <li>Plans are available for 1 month (₹299) or 6 months (₹999), paid via Razorpay, and activate once payment is verified.</li>
+        <li>We do not automatically charge you — each renewal is a payment you make through Razorpay, verified before activation.</li>
+      </ul>
+      <h2>Service availability</h2>
+      <p>We aim to keep Offer Poster Studio available and reliable but do not guarantee uninterrupted access. Features may be added, changed or removed over time.</p>
+      <h2>Limitation of liability</h2>
+      <p>Offer Poster Studio is provided "as is". We are not liable for indirect or consequential losses arising from use of the service.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms can be sent via <a onclick="showPublicScreen('contact')" style="color:var(--teal);font-weight:700;cursor:pointer;">our contact page</a>.</p>
+    </div>
+    <div class="site-footer" id="pubTermsFooter"></div>
+  </section>
 
-.studio-topbar{
-  display:flex; align-items:center; gap:10px; padding:10px 12px;
-  background:var(--paper); border-bottom:1px solid var(--line); flex-shrink:0;
-}
-.studio-name-input{
-  flex:1; border:none; background:transparent; font-family:var(--font-display);
-  font-weight:700; font-size:15px; color:var(--ink); padding:6px 8px; border-radius:8px; min-width:0;
-}
-.studio-name-input:focus{ background:var(--cream-2); outline:none; }
-.studio-topbar-actions{ display:flex; align-items:center; gap:6px; flex-shrink:0; }
+  <div id="mainShell" style="display:none;">
+    <div class="topbar">
+      <div class="brand"><div class="mark">OP</div>Offer Poster Studio</div>
+      <div style="display:flex;gap:8px;"><div class="avatar-chip" id="avatarChip" onclick="goto('dashboard')">A</div></div>
+    </div>
 
-.studio-toolbar{
-  display:flex; align-items:center; gap:6px; padding:8px 10px; overflow-x:auto;
-  background:var(--ink); flex-shrink:0;
-}
-.studio-toolbar::-webkit-scrollbar{ display:none; }
-.studio-tool{
-  flex:0 0 auto; width:38px; height:38px; border-radius:10px; border:none;
-  background:rgba(251,246,234,0.08); color:var(--cream); font-size:16px; font-weight:700;
-  display:flex; align-items:center; justify-content:center;
-}
-.studio-tool:active{ background:rgba(251,246,234,0.2); }
-.studio-tool.active{ background:var(--gold); color:#1c1204; }
-.studio-tool-sep{ width:1px; height:22px; background:rgba(251,246,234,0.2); flex-shrink:0; margin:0 2px; }
-.studio-zoom-label{ width:auto; padding:0 8px; font-size:12px; }
+    <section class="screen" id="screen-home">
+      <div class="hero">
+        <span class="hero-eyebrow">⚡ Ready in under 60 seconds</span>
+        <h1>Create Professional Offer Posters <em>in Minutes.</em></h1>
+        <p>Pick a template, drop in your photos and prices, download in HD.</p>
+        <div class="hero-cta">
+          <button class="btn btn-gold" onclick="goto('marketplace')">Browse Templates</button>
+          <button class="btn btn-ghost" onclick="startBlankPoster()">+ Blank Poster</button>
+        </div>
+      </div>
+      <div class="section" style="padding-bottom: 0;">
+        <div style="background: linear-gradient(135deg, #3B2E6B, #211A42); border-radius: 16px; padding: 16px; color: #fff; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-2);">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #C9B6FF; letter-spacing: 0.05em;">New · Design Studio</div>
+            <div style="font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-top: 2px;">Build Any Design From Scratch</div>
+            <div style="font-size: 12.5px; opacity: 0.85; margin-top: 2px;">Free-form canvas with layers, shapes, text &amp; images — for logos, cards, social posts &amp; more.</div>
+          </div>
+          <button class="btn btn-sm" style="background:#fff;color:#211A42;flex-shrink:0;" onclick="goto('studio')">Open Studio</button>
+        </div>
+      </div>
+      <div class="section" style="padding-bottom: 0;" id="tnHomeCard">
+        <div class="tn-homecard">
+          <div class="tn-hc-art" aria-hidden="true"><span>🎬</span><span>🧑‍🍳</span><span>🛍️</span></div>
+          <div class="tn-hc-txt">
+            <div class="tn-hc-eye">New · No AI · Make it yourself</div>
+            <div class="tn-hc-title">2D Cartoon Advertisement Maker</div>
+            <div class="tn-hc-sub">Create Amazing Cartoon Ads &amp; Animated Business Videos</div>
+            <div class="tn-hc-btns">
+              <button class="tn-hc-b tn-hc-main" onclick="ToonUI.hub('new')">＋ Create New Animation</button>
+              <button class="tn-hc-b" onclick="ToonUI.hub('templates')">Cartoon Video Templates</button>
+              <button class="tn-hc-b" onclick="ToonUI.hub('projects')">My Animation Projects</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="section" style="padding-bottom:0;">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('templates')">▣<br>Templates</button>
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('logo')">🅰️<br>Logo Maker</button>
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('card')">💼<br>Business Card</button>
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('social')">📱<br>Social Designs</button>
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('hub')">📘<br>Brochure · Menu</button>
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px" onclick="openStudioTool('video')">🎬<br>Video Maker</button>
+          <button class="btn btn-outline" style="flex-direction:column;padding:12px 4px;font-size:12px;grid-column:span 3" onclick="openStudioTool('mydesigns')">🗂️ My Designs</button>
+        </div>
+      </div>
+      <div class="section" style="padding-bottom: 0;">
+        <div style="background: linear-gradient(135deg, var(--teal), var(--teal-2)); border-radius: 16px; padding: 16px; color: #fff; display: flex; align-items: center; justify-content: space-between; box-shadow: var(--shadow-2);">
+          <div>
+            <div style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: var(--gold-soft); letter-spacing: 0.05em;">Supermarket Special</div>
+            <div style="font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-top: 2px;">Shelf Price Tags (പ്രൈസ് ടാഗ്)</div>
+            <div style="font-size: 12.5px; opacity: 0.85; margin-top: 2px;">ഷെൽഫിൽ ഒട്ടിക്കാൻ ചെറിയ പ്രൈസ് കാർഡുകൾ ഉണ്ടാക്കൂ</div>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="startShelfTagPoster()">Create Tag</button>
+        </div>
+      </div>
+      <div class="section" style="padding-bottom:0;">
+        <div class="section-head"><h2>🔥 Bold Sale Banners</h2></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:-6px 0 12px;">Ready-made bold offer banners — theme, headline and badges already set, just add your photo and details.</p>
+      </div>
+      <div class="hscroll" id="boldSaleRow"></div>
+      <div class="section" style="padding-bottom:0;">
+        <div class="section-head"><h2>🖼️ Single Product Templates</h2></div>
+        <p style="font-size:12.5px;color:var(--muted);margin:-6px 0 12px;">One big product photo, bold theme and price already set — tap the photo to swap it, tap any text to edit it.</p>
+      </div>
+      <div class="hscroll" id="singleProductRow"></div>
+      <div class="section">
+        <div class="section-head">
+          <h2>📦 Free Product Photos</h2>
+          <span class="see-all" onclick="goto('library')">View all</span>
+        </div>
+      </div>
+      <div class="hscroll" id="homeLibraryRow"></div>
+      <div class="section" style="padding-top:16px;">
+        <div style="position:relative;">
+          <input type="text" id="homeSearchInput" placeholder="Search templates..." onkeydown="if(event.key==='Enter') runHomeSearch();"
+            style="width:100%;padding:13px 44px 13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;outline:none;">
+          <button onclick="runHomeSearch()" style="position:absolute;right:6px;top:6px;bottom:6px;width:34px;border:none;background:var(--ink);color:#fff;border-radius:10px;">🔍</button>
+        </div>
+      </div>
+      <div class="section"><div class="section-head"><h2>🔥 Trending Now</h2><span class="see-all" onclick="goto('marketplace')">See all</span></div></div>
+      <div class="hscroll" id="trendingRow"></div>
+      <div class="section"><div class="section-head"><h2>Shop by Category</h2></div></div>
+      <div class="cat-tiles" id="catTiles"></div>
+      <div class="section"><div class="section-head"><h2>👑 Premium Templates</h2><span class="see-all" onclick="goto('payment')">Go Premium</span></div></div>
+      <div class="hscroll" id="premiumRow"></div>
+      <div class="section"><div class="section-head"><h2>✨ Featured</h2></div></div>
+      <div class="hscroll" id="featuredRow"></div>
+      <p class="footer-note">© Offer Poster Studio · Live-synced with Admin Panel</p>
 
-.studio-body{ flex:1; display:flex; min-height:0; }
-.studio-canvas-wrap{
-  flex:1; position:relative; overflow:hidden; background:
-    repeating-conic-gradient(#e9e4d4 0% 25%, #f3ecda 0% 50%) 50% / 16px 16px;
-}
-.studio-ruler{ position:absolute; background:var(--paper); border-color:var(--line); z-index:5; pointer-events:none; }
-.studio-ruler-h{ top:0; left:18px; right:0; height:18px; border-bottom:1px solid var(--line); }
-.studio-ruler-v{ top:18px; left:0; bottom:0; width:18px; border-right:1px solid var(--line); }
-.studio-canvas-scroll{
-  position:absolute; top:18px; left:18px; right:0; bottom:0; overflow:auto;
-  display:flex; align-items:flex-start; justify-content:flex-start; padding:24px;
-}
-.studio-canvas-scroll canvas{ box-shadow:var(--shadow-3); }
-.studio-canvas-stack{ position:relative; flex-shrink:0; }
-/* Grid overlay is a separate <canvas>, drawn only by studio.js's own code — it never joins
-   Fabric's render/export pipeline, so grid lines never get baked into an exported PNG. */
-#studioGridOverlay{ position:absolute; top:0; left:0; pointer-events:none; display:none; }
+      <div class="desktop-extra-sections">
+        <div class="section" id="homeFeaturesSection">
+          <div class="section-head"><h2>Why Offer Poster Studio</h2></div>
+          <div class="features-grid" id="homeFeaturesGrid"></div>
+        </div>
+        <div class="section pricing-section" id="homePricingSection">
+          <div class="section-head"><h2>Simple, Transparent Pricing</h2></div>
+          <div class="pricing-grid" id="homePricingGrid"></div>
+        </div>
+        <div class="site-footer" id="homeFooter"></div>
+      </div>
+    </section>
 
-.studio-panel{
-  width:230px; flex-shrink:0; background:var(--paper); border-left:1px solid var(--line);
-  display:flex; flex-direction:column; overflow:hidden;
-}
-.studio-panel-tabs{ display:flex; border-bottom:1px solid var(--line); flex-shrink:0; }
-.studio-panel-tab{
-  flex:1; text-align:center; padding:11px 4px; font-size:11.5px; font-weight:700;
-  color:var(--muted); border-bottom:2px solid transparent;
-}
-.studio-panel-tab.active{ color:var(--teal); border-bottom-color:var(--teal); }
-.studio-panel-block{ display:none; padding:14px; overflow-y:auto; flex:1; }
-.studio-panel-block.active{ display:block; }
-.studio-label{
-  font-size:10.5px; font-weight:700; color:var(--muted); display:block;
-  margin:14px 0 8px; text-transform:uppercase; letter-spacing:.03em;
-}
-.studio-label:first-child{ margin-top:0; }
-.studio-size-row{ display:flex; align-items:center; gap:6px; }
-.studio-size-row input[type="number"]{
-  width:0; flex:1; padding:8px; border-radius:8px; border:1.5px solid var(--line);
-  background:var(--cream); font-size:13px; text-align:center;
-}
-.studio-align-row{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-.studio-empty-hint{ font-size:12px; color:var(--muted); }
+    <!-- Product Download Library Screen -->
+    <section class="screen" id="screen-library">
+      <div class="topbar" style="position:static;">
+        <div style="font-family:var(--font-display);font-weight:700;font-size:18px;">Product Photo Library</div>
+        <button class="icon-btn" onclick="goto('home')">✕</button>
+      </div>
+      <div class="section" style="padding-top:14px;">
+        <input type="text" id="libSearchInput" placeholder="Search products..." oninput="renderLibraryGallery()" style="width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;outline:none;">
+      </div>
+      <div class="pill-row" id="libCategoryPills" style="margin-bottom:12px;"></div>
+      <div id="libGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 18px 40px;"></div>
+    </section>
 
-.studio-layers-list{ display:flex; flex-direction:column; gap:4px; }
-.studio-layer-row{
-  display:flex; align-items:center; gap:8px; padding:7px 8px; border-radius:9px;
-  background:var(--cream-2); font-size:12px; cursor:pointer; border:1.5px solid transparent;
-}
-.studio-layer-row.selected{ border-color:var(--teal); background:rgba(14,110,93,0.08); }
-.studio-layer-row .studio-layer-name{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.studio-layer-row button{ border:none; background:transparent; font-size:13px; padding:2px; flex-shrink:0; }
+    <section class="screen" id="screen-marketplace">
+      <div class="topbar" style="position:static;"><div style="font-family:var(--font-display);font-weight:700;font-size:18px;">Templates</div></div>
+      <div class="section" style="padding-top:14px;">
+        <input type="text" id="searchInput" placeholder="Search templates..." oninput="renderMarketplace()" style="width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);font-size:14px;outline:none;">
+      </div>
+      <div class="pill-row" id="categoryPills"></div>
+      <div class="pill-row" id="tagPills" style="margin-top:4px;padding-bottom:12px;"></div>
+      <div class="tgrid" id="marketplaceGrid"></div>
+    </section>
 
-.studio-prop-row{ display:flex; align-items:center; gap:8px; margin-bottom:10px; }
-.studio-prop-row label{ font-size:11.5px; color:var(--muted); width:62px; flex-shrink:0; }
-.studio-prop-row input[type="range"]{ flex:1; }
-.studio-prop-row input[type="color"]{ width:34px; height:28px; border-radius:7px; border:1.5px solid var(--line); padding:0; }
-.studio-prop-row input[type="text"], .studio-prop-row input[type="number"]{
-  flex:1; padding:7px 8px; border-radius:7px; border:1.5px solid var(--line); background:var(--cream); font-size:12.5px;
-}
-.studio-prop-row textarea{
-  flex:1; padding:7px 8px; border-radius:7px; border:1.5px solid var(--line); background:var(--cream);
-  font-size:12.5px; min-height:50px; resize:vertical;
-}
+    <section class="screen" id="screen-dashboard">
+      <div class="topbar" style="position:static;"><div style="font-family:var(--font-display);font-weight:700;font-size:18px;">My Studio</div><button class="icon-btn" onclick="logout()">⎋</button></div>
+      <div class="section" style="padding-top:14px;">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+          <div class="avatar-chip" style="width:50px;height:50px;font-size:17px;" id="dashAvatar">A</div>
+          <div><div style="font-weight:800;font-size:15px;" id="dashName">—</div><div style="font-size:12px;color:var(--muted);" id="dashEmail">—</div></div>
+        </div>
+        <button class="btn btn-outline btn-block btn-sm" onclick="goto('profile')">✏️ Edit Business Profile</button>
+      </div>
+      <div class="plan-card">
+        <div class="row"><span>CURRENT PLAN</span><span id="planDaysLeft"></span></div>
+        <div class="planname" id="planName">Free Plan</div>
+        <div class="row" style="margin-top:8px;"><span id="planExpiryRow"></span>
+          <button class="btn btn-gold btn-sm" onclick="goto('payment')" id="planUpgradeBtn">Upgrade</button></div>
+      </div>
+      <div style="margin: 0 18px 16px;">
+        <a href="https://wa.me/919526605590?text=ഹലോ,%20എനിക്ക്%20Offer%20Poster%20Studio-യുമായി%20ബന്ധപ്പെട്ട്%20ഒരു%20സംശയമുണ്ട്." target="_blank" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:#25D366;color:#fff;border-radius:14px;font-weight:700;font-size:14px;text-decoration:none;">
+          💬 WhatsApp വഴി സഹായം തേടാം
+        </a>
+      </div>
+      <div class="stat-row">
+        <div class="stat-card"><div class="num" id="statPosters">0</div><div class="lbl">Posters</div></div>
+        <div class="stat-card"><div class="num" id="statDownloads">0</div><div class="lbl">Downloads</div></div>
+        <div class="stat-card"><div class="num" id="statFavs">0</div><div class="lbl">Favorites</div></div>
+      </div>
+      <div class="section"><div class="pill-row" style="padding:0;margin:0 0 12px;">
+        <div class="pill active" data-tab="all" onclick="setDashTab('all')">My Posters</div>
+        <div class="pill" data-tab="favorites" onclick="setDashTab('favorites')">Favorites</div>
+      </div></div>
+      <div class="poster-grid" id="dashGrid"></div>
+      <div id="dashEmpty"></div>
+      <p class="footer-note">Only your latest 3 posters are kept automatically.</p>
+    </section>
 
+    <section class="screen" id="screen-profile">
+      <div class="topbar" style="position:static;"><div style="font-family:var(--font-display);font-weight:700;font-size:18px;">Business Profile</div><button class="icon-btn" onclick="goto('dashboard')">✕</button></div>
+      <div class="section" style="padding-top:16px;">
+        <div style="display:flex;gap:12px;align-items:center;margin-bottom:16px;">
+          <div class="logo-upload" id="profileLogoPreview" onclick="document.getElementById('profileLogoInput').click()">➕</div>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('profileLogoInput').click()">📤 Upload Logo</button>
+        </div>
+        <input type="file" id="profileLogoInput" accept="image/*" style="display:none;" onchange="handleProfileLogoSelect(event)">
+        <div class="field"><label>Shop / Business Name</label><input type="text" id="profShop"></div>
+        <div class="field"><label>Business Category</label><select id="profCategory"></select></div>
+        <div class="field"><label>WhatsApp Number</label><input type="text" id="profWhatsapp"></div>
+        <div class="field"><label>Address</label><input type="text" id="profAddress"></div>
+        <button class="btn btn-primary btn-block" onclick="saveProfile()">Save Profile</button>
+        <button class="btn btn-outline btn-block" id="installBtnProfile" style="display:none;margin-top:10px;" onclick="installApp()">📲 Install App</button>
+      </div>
+    </section>
 
-.studio-tool-wide{ width:auto; padding:0 12px; font-size:12.5px; }
-.studio-canvas-stack{ margin:auto; background:repeating-conic-gradient(#d9d4c4 0% 25%, #fff 0% 50%) 50% / 14px 14px; }
-.studio-body{ position:relative; }
-.studio-main{ flex:1; min-width:0; display:flex; flex-direction:column; }
-.studio-ruler{ overflow:hidden; font-size:8px; color:var(--muted); }
-.studio-ruler .rt{ position:absolute; top:0; padding-left:2px; border-left:1px solid var(--line); height:100%; line-height:10px; }
-.studio-ruler .rv{ position:absolute; left:0; width:100%; padding-top:2px; border-top:1px solid var(--line); line-height:10px; writing-mode:vertical-lr; }
-.btn.on{ background:var(--teal); color:#fff; border-color:var(--teal); }
-.studio-select, .studio-search{ width:100%; padding:9px 10px; border-radius:9px; border:1.5px solid var(--line); background:var(--cream); font-size:13px; }
-.studio-search{ margin-bottom:8px; }
-.studio-hint{ font-size:11px; color:var(--muted); margin:8px 0 0; line-height:1.4; }
+    <section class="screen" id="screen-payment">
+      <div class="topbar" style="position:static;"><div style="font-family:var(--font-display);font-weight:700;font-size:18px;">Upgrade Plan</div><button class="icon-btn" onclick="goto('dashboard')">✕</button></div>
+      <div class="section" style="padding-top:16px;" id="paymentBody"></div>
+    </section>
 
-/* ---- drawer (library) ---- */
-.studio-drawer{ display:none; flex-direction:column; width:300px; flex-shrink:0; background:var(--paper); border-right:1px solid var(--line); min-height:0; }
-.studio-drawer.open{ display:flex; }
-.studio-drawer-head{ display:flex; align-items:center; border-bottom:1px solid var(--line); flex-shrink:0; }
-.studio-dtabs{ display:flex; flex:1; overflow-x:auto; }
-.studio-dtabs::-webkit-scrollbar{ display:none; }
-.studio-dtab{ flex:0 0 auto; padding:12px 12px; font-size:12px; font-weight:700; color:var(--muted); border:none; background:none; border-bottom:2px solid transparent; white-space:nowrap; }
-.studio-dtab.active{ color:var(--teal); border-bottom-color:var(--teal); }
-.studio-drawer-body{ flex:1; overflow-y:auto; padding:12px; }
-.studio-subtabs, .studio-chiprow{ display:flex; gap:6px; overflow-x:auto; margin-bottom:8px; padding-bottom:2px; }
-.studio-subtabs::-webkit-scrollbar, .studio-chiprow::-webkit-scrollbar{ display:none; }
-.studio-chip{ flex:0 0 auto; padding:6px 11px; border-radius:99px; border:1.5px solid var(--line); background:var(--cream); font-size:11.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
-.studio-chip.active{ background:var(--teal); border-color:var(--teal); color:#fff; }
-.studio-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-.studio-cell{ aspect-ratio:1; border-radius:10px; border:1.5px solid var(--line); background:var(--cream); display:flex; align-items:center; justify-content:center; padding:8px; font-size:26px; cursor:pointer; overflow:hidden; }
-.studio-cell:active{ border-color:var(--teal); }
-.studio-cell.emoji{ font-size:30px; }
-.studio-cell.badge{ font-size:11px; font-weight:800; color:#fff; text-align:center; line-height:1.1; }
-.studio-cell.bg{ padding:0; }
-.studio-list{ display:flex; flex-direction:column; gap:8px; }
-.studio-listbtn{ text-align:left; padding:11px 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--cream); font-weight:700; font-size:13px; }
-.studio-textcard{ padding:12px; border-radius:10px; border:1.5px solid var(--line); background:var(--cream); text-align:center; font-size:20px; cursor:pointer; overflow:hidden; }
-.studio-swatches{ display:flex; flex-wrap:wrap; gap:6px; }
-.studio-sw{ width:30px; height:30px; border-radius:8px; border:1.5px solid var(--line); cursor:pointer; padding:0; }
-.studio-sw.wide{ width:auto; padding:0 10px; font-size:11.5px; font-weight:700; background:var(--cream); }
-.studio-sw.trans{ background:repeating-conic-gradient(#ccc 0% 25%, #fff 0% 50%) 50% / 10px 10px; }
-.studio-sec{ border:1px solid var(--line); border-radius:10px; margin-bottom:8px; background:var(--paper); }
-.studio-sec > summary{ padding:10px 12px; font-size:12px; font-weight:800; cursor:pointer; }
-.studio-sec > div{ padding:4px 12px 12px; }
-.studio-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
-.studio-actions .btn{ flex:1; }
+    <section class="screen" id="screen-editor">
+      <div class="editor-shell">
+        <div class="editor-top">
+          <button class="icon-btn" onclick="exitEditor()" style="background:rgba(251,246,234,0.08);border-color:rgba(251,246,234,0.2);color:var(--cream);">←</button>
+          <div style="display:flex;gap:6px;">
+            <button class="icon-btn" id="undoBtn" onclick="undoEdit()" style="width:34px;height:34px;background:rgba(251,246,234,0.08);color:var(--cream);" disabled>↶</button>
+            <button class="icon-btn" id="redoBtn" onclick="redoEdit()" style="width:34px;height:34px;background:rgba(251,246,234,0.08);color:var(--cream);" disabled>↷</button>
+          </div>
+          <div class="title" id="editorTitle">Untitled Poster</div>
+          <button class="btn btn-gold btn-sm" onclick="openExportSheet()">Download</button>
+        </div>
+        <div id="limitBanner" class="limit-banner" style="display:none;">
+          <span>Free plan: <strong id="downloadsLeft">1</strong> download left today</span>
+          <button onclick="goto('dashboard');goto('payment')">Upgrade</button>
+        </div>
+        <div class="canvas-stage"><div class="canvas-frame" id="canvasFrame"><canvas id="posterCanvas" width="1080" height="1350"></canvas></div></div>
+        <div class="zoom-row">
+          <button class="icon-btn" style="width:28px;height:28px;background:rgba(251,246,234,0.08);color:var(--cream);" onclick="setZoom(-0.15)">−</button>
+          <span id="zoomLabel">100%</span>
+          <button class="icon-btn" style="width:28px;height:28px;background:rgba(251,246,234,0.08);color:var(--cream);" onclick="setZoom(0.15)">+</button>
+        </div>
+        <div class="canvas-hint">Tap any text to select, drag, resize, rotate or bend it. Tap it again to edit. Tap a photo to replace it.</div>
+        <div class="editor-tabs">
+          <div class="etab active" data-tab="photos" onclick="setEditorTab('photos')">📷 Photos</div>
+          <div class="etab" data-tab="text" onclick="setEditorTab('text')">🔤 Text</div>
+          <div class="etab" data-tab="logo" onclick="setEditorTab('logo')">🏷 Logo</div>
+          <div class="etab" data-tab="stickers" onclick="setEditorTab('stickers')">✨ Stickers</div>
+          <div class="etab" data-tab="elements" onclick="setEditorTab('elements')">🔷 Elements</div>
+          <div class="etab" data-tab="style" onclick="setEditorTab('style')">🎨 Style</div>
+          <div class="etab" data-tab="layout" onclick="setEditorTab('layout')">▦ Layout</div>
+          <div class="etab" data-tab="headertpl" onclick="setEditorTab('headertpl')">🌟 Top Banners</div>
+        </div>
+        <div class="editor-panel">
+          <div class="panel-block active" id="panel-photos">
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">PRODUCT PHOTOS · TAP TO REPLACE · DRAG ON CANVAS TO REPOSITION</label>
+            <div class="slot-grid" id="slotGrid"></div>
+            <input type="file" id="fileInput" accept="image/*" style="display:none;" onchange="handleFileSelect(event)">
+          </div>
+          <div class="panel-block" id="panel-text">
+            <p style="font-size:12px;color:var(--muted);margin:0 0 12px;">💡 Tap directly on the poster to select shop name, headline, dates, or address — then drag, resize, rotate, bend, edit or delete it.</p>
+            <div class="field"><label>Shop Name</label><input type="text" id="fShopName" oninput="onFieldInput('shopName',this.value)"></div>
+            <div class="field"><label>Offer Headline</label><input type="text" id="fHeadline" oninput="onFieldInput('headline',this.value)"></div>
+            <div class="field"><label>Valid Dates</label><input type="text" id="fDateRange" placeholder="25th Feb – 2nd Mar 2026" oninput="onFieldInput('dateRange',this.value)"></div>
+            <div style="display:flex;gap:10px;">
+              <div class="field" style="flex:1;"><label>Price</label><input type="text" id="fPrice" oninput="onFieldInput('price',this.value)"></div>
+              <div class="field" style="flex:1;"><label>Discount</label><input type="text" id="fDiscount" oninput="onFieldInput('discount',this.value)"></div>
+            </div>
+            <div class="field"><label>WhatsApp Number</label><input type="text" id="fWhatsapp" oninput="onFieldInput('whatsapp',this.value)"></div>
+            <div class="field"><label>Address</label><input type="text" id="fAddress" oninput="onFieldInput('address',this.value)"></div>
 
-/* ---- template grid ---- */
-.studio-tpl-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-.studio-tpl{ position:relative; border:1.5px solid var(--line); border-radius:12px; background:var(--paper); overflow:hidden; }
-.studio-tpl-img{ aspect-ratio:1; background:var(--cream-2); display:flex; align-items:center; justify-content:center; cursor:pointer; }
-.studio-tpl-img img{ max-width:100%; max-height:100%; object-fit:contain; }
-.studio-tpl-name{ padding:6px 8px 2px; font-size:12px; font-weight:800; }
-.studio-tpl-name small{ display:block; font-weight:600; color:var(--muted); font-size:10.5px; }
-.studio-tpl-actions{ display:flex; gap:4px; padding:6px 8px 8px; }
-.studio-tpl-actions button{ flex:1; padding:6px 0; border-radius:8px; border:1.5px solid var(--line); background:var(--cream); font-size:11.5px; font-weight:700; }
-.studio-tpl-actions button.primary{ background:var(--teal); border-color:var(--teal); color:#fff; }
-.studio-tpl-fav{ position:absolute; top:6px; right:6px; z-index:2; width:28px; height:28px; border-radius:50%; border:none; background:rgba(255,255,255,.92); font-size:15px; color:#999; }
-.studio-tpl-fav.on{ color:#E1553B; }
-.studio-tpl-badge{ position:absolute; top:8px; left:8px; z-index:2; background:#1c1204; color:#FACC15; font-size:10px; font-weight:800; padding:3px 7px; border-radius:99px; }
+            <div class="divider"></div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">SELECTED TEXT ON POSTER</label>
+            <div class="sticker-controls" id="textLayerControls"><p style="font-size:12px;color:var(--muted);">Tap any text on the poster (shop name, headline, price pill, address, etc.) to select it — then move, resize, rotate, edit or delete it.</p></div>
 
-/* ---- page bar ---- */
-.studio-pagebar{ display:flex; gap:6px; padding:6px 10px; overflow-x:auto; background:var(--paper); border-top:1px solid var(--line); flex-shrink:0; }
-.studio-page-chip{ flex:0 0 auto; min-width:34px; height:32px; padding:0 8px; border-radius:8px; border:1.5px solid var(--line); background:var(--cream); font-size:12px; font-weight:700; }
-.studio-page-chip.active{ background:var(--teal); border-color:var(--teal); color:#fff; }
-.studio-page-chip.danger{ color:var(--coral); }
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">ALL TEXT LAYERS</label>
+            <div class="font-row" id="textLayerChips"></div>
 
-/* ---- modals ---- */
-.studio-modal{ position:absolute; inset:0; z-index:30; background:rgba(0,0,0,.55); display:none; align-items:center; justify-content:center; padding:16px; }
-.studio-modal.show{ display:flex; }
-.studio-modal-card{ background:var(--paper); border-radius:16px; padding:18px; width:100%; max-width:380px; max-height:90vh; overflow-y:auto; }
-.studio-modal-card.wide{ max-width:560px; }
-.studio-modal-card h3{ margin:0 0 12px; font-size:16px; }
-.studio-form label.studio-label{ margin-top:12px; }
-.studio-form input[type=text], .studio-form input[type=number], .studio-form select, .studio-form textarea{ width:100%; padding:9px 10px; border-radius:9px; border:1.5px solid var(--line); background:var(--cream); font-size:13.5px; }
-.studio-form input[type=color]{ width:44px; height:34px; border:1.5px solid var(--line); border-radius:8px; padding:0; }
-.studio-hub{ display:grid; grid-template-columns:repeat(2,1fr); gap:10px; }
-.studio-hub button{ padding:14px 10px; border-radius:12px; border:1.5px solid var(--line); background:var(--cream); text-align:left; font-weight:800; font-size:13px; }
-.studio-hub button small{ display:block; font-weight:600; color:var(--muted); font-size:11px; margin-top:3px; }
-.studio-hub button span{ font-size:22px; display:block; margin-bottom:4px; }
-.studio-variants{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:10px; }
-.studio-variants img{ width:100%; border-radius:8px; border:2px solid var(--line); background:#eee; cursor:pointer; }
-.studio-variants img.sel{ border-color:var(--teal); }
-.studio-table{ width:100%; border-collapse:collapse; font-size:12.5px; }
-.studio-table th, .studio-table td{ text-align:left; padding:7px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
-.studio-table button{ padding:4px 8px; border-radius:7px; border:1.5px solid var(--line); background:var(--cream); font-size:11.5px; font-weight:700; }
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">QUICK ENGLISH PHRASES</label>
+            <div id="enQuick" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;"></div>
 
-@media (min-width: 761px){
-  #screen-studio.drawer-open .studio-panel{ width:250px; }
-}
-@media (max-width: 760px){
-  .studio-body{ flex-direction:column; }
-  .studio-main{ flex:1 1 auto; min-height:200px; }
-  .studio-panel{ width:100%; border-left:none; border-top:1px solid var(--line); max-height:38vh; }
-  .studio-drawer{ position:absolute; left:0; right:0; bottom:0; width:100%; height:62%; z-index:20; border-right:none; border-top:2px solid var(--teal); border-radius:16px 16px 0 0; box-shadow:0 -10px 30px rgba(0,0,0,.25); }
-  #screen-studio.drawer-open .studio-panel{ display:none; }
-  .studio-tpl-grid{ grid-template-columns:repeat(2,1fr); }
-}
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">QUICK MALAYALAM PHRASES</label>
+            <div id="mlQuick" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+          </div>
+          <div class="panel-block" id="panel-logo">
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">SHOP LOGO · WIDTH & HEIGHT</label>
+            <div class="logo-upload" id="logoUpload" onclick="document.getElementById('logoInput').click()">➕</div>
+            <input type="file" id="logoInput" accept="image/*" style="display:none;" onchange="handleLogoSelect(event)">
+            
+            <div style="font-size:10px;font-weight:700;color:var(--muted);margin:6px 0 2px;">വീതി (Width) കൂട്ടാൻ/കുറയ്ക്കാൻ</div>
+            <div style="display:flex;gap:6px;margin-bottom:6px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeLogoDim('w', 1.25)">↔️ വീതി കൂട്ടുക</button>
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeLogoDim('w', 0.8)">↔️ വീതി കുറയ്ക്കുക</button>
+            </div>
+            <button class="btn btn-outline btn-sm btn-block" style="margin-bottom:8px;" onclick="resizeLogoDim('w', 1.6)">↔️++ വീതി ഒരുപാട് കൂട്ടുക (Wide)</button>
 
-/* ===== Studio – phone layout (<=760px). Scoped to #screen-studio.sm so desktop is untouched. ===== */
-.sm-only{ display:none; }
-#screen-studio.sm .sm-only{ display:flex; }
-body.studio-sm{ overflow:hidden; overscroll-behavior:none; }
-body.studio-sm #viewModeToggle{ display:none !important; }
-#screen-studio.sm{
-  max-width:none; touch-action:manipulation; overscroll-behavior:none; -webkit-tap-highlight-color:transparent;
-  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
-}
-#screen-studio.sm input, #screen-studio.sm textarea{ -webkit-user-select:text; user-select:text; }
-#screen-studio.sm input, #screen-studio.sm select, #screen-studio.sm textarea{ font-size:16px !important; }
+            <div style="font-size:10px;font-weight:700;color:var(--muted);margin:6px 0 2px;">നീളം (Height)</div>
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeLogoDim('h', 1.25)">↕️ നീളം കൂട്ടുക</button>
+              <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeLogoDim('h', 0.8)">↕️ നീളം കുറയ്ക്കുക</button>
+            </div>
 
-/* top bar: Back · name · Undo · Redo · Save · Export */
-#screen-studio.sm .studio-topbar{ padding:6px 8px; gap:4px; }
-#screen-studio.sm .studio-topbar .icon-btn{ width:40px; height:40px; font-size:19px; flex-shrink:0; }
-#screen-studio.sm .studio-name-input{ font-size:16px !important; padding:6px 4px; }
-#screen-studio.sm .studio-topbar-actions{ gap:4px; }
-#screen-studio.sm .studio-topbar-actions .btn{ min-height:40px; padding:0 11px; }
-#screen-studio.sm .studio-toolbar{ display:none; }
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+              <div></div>
+              <button class="btn btn-outline btn-sm" onclick="moveLogo(0, -0.02)">⬆️ മുകളിൽ</button>
+              <div></div>
+              <button class="btn btn-outline btn-sm" onclick="moveLogo(-0.02, 0)">⬅️ ഇടത്</button>
+              <button class="btn btn-outline btn-sm" onclick="moveLogo(0, 0.02)">⬇️ താഴെ</button>
+              <button class="btn btn-outline btn-sm" onclick="moveLogo(0.02, 0)">➡️ വലത്</button>
+            </div>
 
-/* canvas area */
-#screen-studio.sm .studio-body{ flex-direction:column; --sh:44%; }
-#screen-studio.sm.sm-full .studio-body{ --sh:80%; }
-#screen-studio.sm.sm-kb .studio-body{ --sh:46%; }
-#screen-studio.sm .studio-main{ order:1; flex:1 1 0; min-height:110px; }
-#screen-studio.sm .studio-canvas-wrap{ touch-action:none; }
-#screen-studio.sm .studio-ruler{ display:none; }
-#screen-studio.sm .studio-canvas-scroll{ top:0; left:0; padding:10px; overflow:hidden; touch-action:none; }
-#screen-studio.sm .studio-canvas-stack{ margin:auto; }
-#screen-studio.sm .studio-pagebar{ padding:4px 8px; }
-#screen-studio.sm .studio-page-chip{ height:34px; min-width:38px; }
+            <button class="btn btn-outline btn-sm btn-block" onclick="removeLogo()">🗑 ലോഗോ ഒഴിവാക്കുക</button>
+          </div>
+          
+          <div class="panel-block" id="panel-headertpl">
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">TAP TO APPLY TOP HEADER TEMPLATE</label>
+            <div class="sticker-grid" id="headerTplLibraryGrid" style="grid-template-columns: repeat(2, 1fr); gap: 10px;"></div>
+            <button class="btn btn-outline btn-sm btn-block" style="margin-top:14px;" onclick="removeHeaderBanner()">🗑 Remove Header Banner</button>
+          </div>
 
-/* zoom controls */
-.sm-zoom{ position:absolute; right:10px; bottom:10px; z-index:6; align-items:center; background:rgba(255,255,255,.96); border-radius:22px; box-shadow:0 2px 10px rgba(0,0,0,.28); overflow:hidden; }
-.sm-zoom button{ height:40px; min-width:42px; border:none; background:none; font-size:21px; font-weight:700; color:var(--ink); }
-.sm-zoom button:active{ background:var(--cream-2); }
-#smZoomLbl{ font-size:12px !important; min-width:54px; }
+          <div class="panel-block" id="panel-stickers">
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">🔥 BOLD SALE BADGES · TAP TO ADD</label>
+            <div class="sticker-grid" id="badgeLibraryGrid" style="grid-template-columns:repeat(4,1fr);"></div>
+            <div class="divider"></div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">TAP TO ADD · DRAG TO POSITION</label>
+            <div class="sticker-grid" id="stickerLibraryGrid"></div>
+            <div class="divider"></div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">SELECTED STICKER</label>
+            <div class="sticker-controls" id="stickerControls"><p style="font-size:12px;color:var(--muted);">Tap a sticker on the poster to select it.</p></div>
+          </div>
+          <div class="panel-block" id="panel-elements">
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">🔷 SHAPES · PICK A COLOR, TAP TO ADD</label>
+            <div class="swatch-row" id="shapeColorSwatches" style="margin-bottom:10px;"></div>
+            <div class="sticker-grid" id="shapeLibraryGrid" style="grid-template-columns:repeat(6,1fr);"></div>
+            <div class="divider"></div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">SELECTED SHAPE</label>
+            <div class="sticker-controls" id="elementControls"><p style="font-size:12px;color:var(--muted);">Tap a shape on the poster to select it.</p></div>
+          </div>
+          <div class="panel-block" id="panel-style">
+            <div style="display:flex;align-items:center;justify-content:space-between;background:var(--cream-2);border-radius:12px;padding:12px 14px;margin-bottom:16px;">
+              <div>
+                <div style="font-weight:700;font-size:13px;">🖼️ Full Screen (No Border)</div>
+                <div style="font-size:11px;color:var(--muted);margin-top:2px;">One flat color, no header/footer bands or side border.</div>
+              </div>
+              <button class="btn btn-sm" id="borderlessToggleBtn" onclick="toggleBorderless()" style="flex-shrink:0;"></button>
+            </div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">COLOR THEME</label>
+            <div class="swatch-row" id="colorSwatches"></div>
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">TEXT COLOR (Shop Name / Headline / Address)</label>
+            <div class="swatch-row" id="textColorSwatches"></div>
 
-/* bottom sheets (library drawer, edit panel, more) */
-#screen-studio.sm .studio-drawer, #screen-studio.sm .studio-panel, #screen-studio.sm .sm-more{
-  order:2; position:relative; left:auto; right:auto; bottom:auto; width:100%; height:var(--sh); max-height:none; flex:0 0 var(--sh);
-  border:none; border-top:2px solid var(--teal); border-radius:16px 16px 0 0; box-shadow:0 -6px 18px rgba(0,0,0,.18); z-index:5;
-  display:none; flex-direction:column; min-height:0; overflow:hidden;
-}
-#screen-studio.sm.sm-s-drawer .studio-drawer.open{ display:flex; }
-#screen-studio.sm.sm-s-panel .studio-panel{ display:flex; }
-#screen-studio.sm.sm-s-more .sm-more{ display:flex; }
-#screen-studio.sm.drawer-open .studio-panel{ display:none; }
-#screen-studio.sm.sm-s-panel .studio-panel, #screen-studio.sm.sm-s-more .sm-more{ background:var(--paper); }
-.sm-more{ display:none; }
-.sm-sheet-head{ position:relative; align-items:center; gap:6px; height:38px; padding:0 6px 0 14px; flex-shrink:0; }
-.sm-grab{ position:absolute; inset:0; touch-action:none; z-index:0; }
-.sm-grab::after{ content:''; position:absolute; left:50%; top:7px; width:44px; height:5px; border-radius:3px; background:#cfc8b4; transform:translateX(-50%); }
-.sm-sheet-title{ position:relative; z-index:1; flex:1; font-size:13px; font-weight:800; pointer-events:none; padding-top:6px; }
-.sm-hbtn{ position:relative; z-index:1; width:38px; height:32px; margin-top:4px; border:none; border-radius:9px; background:var(--cream-2); font-size:15px; font-weight:700; color:var(--ink); }
-.sm-hbtn:active{ background:var(--line); }
-#screen-studio.sm .studio-drawer-head .icon-btn{ display:none; }
-#screen-studio.sm .studio-dtab{ padding:11px 12px; font-size:12.5px; }
-#screen-studio.sm .studio-drawer-body{ padding:10px; -webkit-overflow-scrolling:touch; overscroll-behavior:contain; }
-#screen-studio.sm .studio-panel-block{ padding:10px 12px 16px; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
-#screen-studio.sm .studio-panel-tab{ padding:12px 4px; font-size:12.5px; }
-/* search + first filter row stay visible while the list scrolls */
-#screen-studio.sm .studio-drawer-body > .studio-search{ position:sticky; top:-10px; z-index:3; margin:0 0 6px; height:40px; background:var(--cream); }
-#screen-studio.sm .studio-drawer-body > .studio-search + .studio-chiprow{ position:sticky; top:30px; z-index:3; background:var(--paper); padding:4px 0; margin:0 0 6px; }
-#screen-studio.sm .studio-drawer-body > .studio-subtabs{ position:sticky; top:-10px; z-index:3; background:var(--paper); padding:2px 0 6px; }
-#screen-studio.sm .studio-drawer-body > .studio-subtabs + .studio-chiprow{ position:sticky; top:34px; z-index:3; background:var(--paper); padding:2px 0 6px; }
-#screen-studio.sm .studio-subtabs button{ padding:8px 13px; border-radius:99px; border:1.5px solid var(--line); background:var(--cream); font-size:12.5px; font-weight:700; white-space:nowrap; flex:0 0 auto; }
-#screen-studio.sm .studio-subtabs button.active{ background:var(--teal); border-color:var(--teal); color:#fff; }
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">DISCOUNT / DATE PILL TEXT COLOR</label>
+            <div class="swatch-row" id="pillColorSwatches"></div>
 
-/* bigger touch targets inside the sheets */
-#screen-studio.sm .btn-sm{ min-height:40px; padding:8px 12px; }
-#screen-studio.sm .studio-chip{ padding:8px 13px; font-size:12.5px; }
-#screen-studio.sm .studio-sec > summary{ padding:13px 12px; font-size:13px; }
-#screen-studio.sm .studio-prop-row{ flex-wrap:wrap; margin-bottom:12px; }
-#screen-studio.sm .studio-prop-row label{ width:74px; font-size:12px; }
-#screen-studio.sm .studio-prop-row input[type="range"]{ height:34px; min-width:120px; }
-#screen-studio.sm .studio-prop-row input[type="color"]{ width:46px; height:38px; }
-#screen-studio.sm .studio-prop-row textarea{ min-height:64px; }
-#screen-studio.sm .studio-layer-row{ padding:12px 10px; font-size:13px; }
-#screen-studio.sm .studio-layer-row button{ font-size:17px; padding:6px 9px; }
-#screen-studio.sm .studio-grid{ grid-template-columns:repeat(4,1fr); }
-#screen-studio.sm .studio-tpl-grid{ grid-template-columns:repeat(2,1fr); }
-#screen-studio.sm .studio-tpl-actions button{ padding:10px 0; }
-#screen-studio.sm .studio-sw{ width:36px; height:36px; }
-#screen-studio.sm .studio-align-row .btn{ min-height:42px; }
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">PRODUCT NAME TEXT COLOR</label>
+            <div class="swatch-row" id="productColorSwatches"></div>
 
-/* More sheet */
-.sm-more-body{ flex:1; overflow-y:auto; padding:6px 12px 16px; overscroll-behavior:contain; }
-.sm-more-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
-.sm-mbtn{ display:flex; flex-direction:column; align-items:flex-start; gap:2px; padding:11px 10px; border-radius:12px; border:1.5px solid var(--line); background:var(--cream); text-align:left; min-height:76px; }
-.sm-mbtn i{ font-style:normal; font-size:20px; }
-.sm-mbtn b{ font-size:12.5px; }
-.sm-mbtn small{ font-size:10.5px; color:var(--muted); line-height:1.25; }
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:16px 0 8px;">FONT</label>
+            <div class="font-row" id="fontChips"></div>
+          </div>
+           
+          <div class="panel-block" id="panel-layout">
+            <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">PHOTO LAYOUT</label>
+            <div class="font-row" id="layoutChips"></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-/* contextual selection bar + bottom toolbar */
-.sm-ctx{ order:3; overflow-x:auto; gap:6px; padding:6px 8px; background:var(--paper); border-top:1px solid var(--line); flex-shrink:0; -webkit-overflow-scrolling:touch; }
-.sm-ctx::-webkit-scrollbar, .sm-bar::-webkit-scrollbar{ display:none; }
-#screen-studio.sm .sm-ctx.empty{ display:none; }
-.sm-cb{ flex:0 0 auto; min-width:58px; height:52px; padding:0 8px; border-radius:12px; border:1.5px solid var(--line); background:var(--cream); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-size:10.5px; font-weight:700; color:var(--ink); }
-.sm-cb i{ font-style:normal; font-size:17px; line-height:1.15; }
-.sm-cb:active{ background:var(--cream-2); }
-.sm-cb.primary{ background:var(--teal); border-color:var(--teal); color:#fff; }
-.sm-cb.danger{ color:var(--coral); }
-.sm-bar{ order:4; overflow-x:auto; gap:2px; padding:4px 4px calc(4px + env(safe-area-inset-bottom)); background:var(--ink); flex-shrink:0; -webkit-overflow-scrolling:touch; }
-.sm-bb{ flex:0 0 auto; min-width:66px; height:54px; border:none; background:none; color:var(--cream); border-radius:10px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; font-size:10.5px; font-weight:700; }
-.sm-bb i{ font-style:normal; font-size:19px; line-height:1.15; }
-.sm-bb:active{ background:rgba(251,246,234,.15); }
-.sm-bb.active{ background:var(--gold); color:#1c1204; }
+    <!-- ===== 2D Cartoon Advertisement Maker (manual, template-based; no AI) ===== -->
+    <section class="screen" id="screen-toon">
+      <div class="tn-top">
+        <button class="icon-btn" onclick="exitToon()" title="Back">←</button>
+        <input type="text" id="tnName" class="tn-name" maxlength="60" placeholder="Project name" value="My Cartoon Ad">
+        <div class="tn-topbtns">
+          <button class="icon-btn" id="tnUndo" title="Undo (Ctrl+Z)">↺</button>
+          <button class="icon-btn" id="tnRedo" title="Redo (Ctrl+Y)">↻</button>
+          <select id="tnAspect" class="tn-sel" title="Video shape"><option value="9:16">9:16 Vertical</option><option value="16:9">16:9 Landscape</option><option value="1:1">1:1 Square</option></select>
+          <button class="tn-btn" id="tnPrevScene" title="Preview this scene">▶ Scene</button>
+          <button class="tn-btn" id="tnPrevAll" title="Preview the whole video">▶ Full video</button>
+          <button class="tn-btn" id="tnSave" title="Save project (Ctrl+S)">💾 Save</button>
+          <button class="tn-btn tn-primary" id="tnExport">⬇ Export</button>
+        </div>
+      </div>
+      <div class="tn-body">
+        <nav class="tn-tabs" id="tnTabs"></nav>
+        <aside class="tn-lib" id="tnLib"></aside>
+        <main class="tn-center">
+          <div class="tn-stage" id="tnStage"><canvas id="tnCanvas"></canvas></div>
+          <div class="tn-transport">
+            <button class="tn-tbtn" id="tnRewind" title="Back to start">⏮</button>
+            <button class="tn-tbtn tn-play" id="tnPlay" title="Play / pause">▶</button>
+            <span class="tn-time" id="tnTime">0.0 / 5.0 s</span>
+            <span class="tn-grow"></span>
+            <button class="tn-tbtn" id="tnZoomOut" title="Zoom timeline out">－</button>
+            <button class="tn-tbtn" id="tnZoomIn" title="Zoom timeline in">＋</button>
+            <button class="tn-tbtn tn-propsbtn" id="tnPropsBtn">⚙ Properties</button>
+          </div>
+        </main>
+        <aside class="tn-props" id="tnProps"></aside>
+      </div>
+      <div class="tn-tl" id="tnTL"></div>
+    </section>
 
-/* keyboard open / typing on the canvas: keep controls visible, free the space */
-#screen-studio.sm.sm-kb .sm-bar, #screen-studio.sm.sm-editing .sm-bar{ display:none; }
-#screen-studio.sm.sm-kb .studio-pagebar{ display:none; }
-#screen-studio.sm .studio-modal{ padding:10px; }
-#screen-studio.sm .studio-modal-card{ max-height:86%; }
+    <!-- ===== Design Studio (new, standalone layer-based canvas) =====
+         Separate screen and files (studio*.js / studio.css). Independent of the original poster editor. -->
+    <section class="screen" id="screen-studio">
+      <div class="studio-topbar">
+        <button class="icon-btn" onclick="exitStudio()" title="Back">←</button>
+        <input type="text" id="studioDesignName" class="studio-name-input" value="Untitled Design" oninput="studioRenameDesign(this.value)">
+        <div class="studio-topbar-actions">
+          <button class="icon-btn" id="studioUndoBtn" onclick="Studio.undo()" title="Undo (Ctrl+Z)">↺</button>
+          <button class="icon-btn" id="studioRedoBtn" onclick="Studio.redo()" title="Redo (Ctrl+Y)">↻</button>
+          <button class="btn btn-outline btn-sm" onclick="window.StudioStore&&StudioStore.saveNow(true)" title="Save (Ctrl+S)">💾</button>
+          <button class="btn btn-primary btn-sm" onclick="Studio.exportDialogOpen()">⬇ Export</button>
+        </div>
+      </div>
 
-/* small / short phones */
-@media (max-height:640px){
-  #screen-studio.sm .studio-body{ --sh:50%; }
-  .sm-bb{ height:48px; } .sm-cb{ height:46px; }
-}
+      <div class="studio-toolbar">
+        <button class="studio-tool studio-tool-wide" onclick="Studio.toggleDrawer()" title="Templates, elements, text, backgrounds">☰ Library</button>
+        <button class="studio-tool studio-tool-wide" onclick="window.StudioTools&&StudioTools.openHub()" title="Logo, business card, brochure, social…">✦ Makers</button>
+        <span class="studio-tool-sep"></span>
+        <button class="studio-tool" onclick="Studio.addRect()" title="Rectangle">▭</button>
+        <button class="studio-tool" onclick="Studio.addEllipse()" title="Ellipse">⬭</button>
+        <button class="studio-tool" onclick="Studio.addLine()" title="Line">╱</button>
+        <button class="studio-tool" onclick="Studio.addText()" title="Add text">T</button>
+        <button class="studio-tool" onclick="document.getElementById('studioImgInput').click()" title="Upload image">🖼️</button>
+        <input type="file" id="studioImgInput" accept="image/png,image/jpeg,image/webp" style="display:none;" onchange="Studio.handleImageUpload(event)">
+        <span class="studio-tool-sep"></span>
+        <button class="studio-tool" onclick="Studio.toggleGrid()" id="studioGridBtn" title="Grid & snapping">#</button>
+        <button class="studio-tool" onclick="Studio.zoomOut()" title="Zoom out">−</button>
+        <button class="studio-tool studio-zoom-label" id="studioZoomLabel" onclick="Studio.fitZoom()" title="Fit to screen">100%</button>
+        <button class="studio-tool" onclick="Studio.zoomIn()" title="Zoom in">+</button>
+      </div>
 
-/* ===== App install bar (PWA) ===== */
-#installBar{ position:fixed; left:10px; right:10px; bottom:calc(86px + env(safe-area-inset-bottom)); z-index:900; max-width:540px; margin:0 auto; display:none; align-items:center; gap:10px;
-  padding:10px 10px 10px 12px; background:var(--ink); color:var(--cream); border-radius:16px; box-shadow:0 10px 30px rgba(0,0,0,.35); }
-#installBar.show{ display:flex; }
-#installBar .ib-ico{ font-size:24px; }
-#installBar .ib-txt{ flex:1; min-width:0; display:flex; flex-direction:column; line-height:1.25; }
-#installBar .ib-txt b{ font-size:13px; } #installBar .ib-txt small{ font-size:11px; opacity:.75; }
-#installBar .ib-go{ border:none; border-radius:10px; background:var(--gold); color:#1c1204; font-weight:800; font-size:13px; min-height:40px; padding:0 16px; }
-#installBar .ib-x{ border:none; background:rgba(251,246,234,.12); color:var(--cream); width:36px; height:36px; border-radius:50%; font-size:14px; }
-body:has(#screen-studio.active) #installBar, body:has(#screen-editor.active) #installBar, body:has(#screen-auth.active) #installBar{ display:none !important; }
-body.studio-sm #installBar{ display:none !important; }
-#iosInstallHelp{ position:fixed; inset:0; z-index:1000; background:rgba(0,0,0,.55); display:none; align-items:flex-end; justify-content:center; padding:16px; }
-#iosInstallHelp.show{ display:flex; }
-#iosInstallHelp .ios-card{ background:var(--paper); border-radius:18px; padding:18px; width:100%; max-width:420px; }
-#iosInstallHelp h3{ margin:0 0 8px; font-size:17px; } #iosInstallHelp ol{ padding-left:20px; line-height:1.7; font-size:14px; } #iosInstallHelp p{ font-size:12px; color:var(--muted); }
-#iosInstallHelp pre{ margin:8px 0 12px; padding:8px 10px; background:var(--cream-2); border-radius:10px; font-size:12px; line-height:1.6; white-space:pre-wrap; }
+      <div class="studio-body">
+        <div class="studio-drawer" id="studioDrawer">
+          <div class="studio-drawer-head">
+            <div class="studio-dtabs" id="studioDrawerTabs"></div>
+            <button class="icon-btn" onclick="Studio.closeDrawer()" title="Close">✕</button>
+          </div>
+          <div class="studio-drawer-body" id="studioDrawerBody"></div>
+        </div>
 
+        <div class="studio-main">
+          <div class="studio-canvas-wrap" id="studioCanvasWrap">
+            <div class="studio-ruler studio-ruler-h" id="studioRulerH"></div>
+            <div class="studio-ruler studio-ruler-v" id="studioRulerV"></div>
+            <div class="studio-canvas-scroll" id="studioCanvasScroll">
+              <div class="studio-canvas-stack" id="studioCanvasStack">
+                <canvas id="studioCanvas"></canvas>
+                <canvas id="studioGridOverlay"></canvas>
+              </div>
+            </div>
+          </div>
+          <div class="studio-pagebar" id="studioPagebar"></div>
+        </div>
 
-/* =====================================================================
-   2D Cartoon Advertisement Maker  — everything scoped to #screen-toon / .tn-*
-   ===================================================================== */
-#screen-toon{position:fixed;inset:0;z-index:60;background:#f3effc;display:none;flex-direction:column;max-width:100%;margin:0 auto;font-size:13px;color:#1d1740;}
-#screen-toon.active{display:flex;animation:none;}
-#screen-toon button,#screen-toon select,#screen-toon input,#screen-toon textarea{font-family:inherit;font-size:13px;}
-#screen-toon input,#screen-toon textarea{-webkit-user-select:text;user-select:text;}
-.tn-top{display:flex;align-items:center;gap:8px;padding:8px 12px;background:linear-gradient(90deg,#4527a0,#7c4dff 55%,#ff7043);color:#fff;flex-shrink:0;flex-wrap:wrap;}
-.tn-top .icon-btn{background:rgba(255,255,255,.18);color:#fff;border:0;border-radius:10px;width:34px;height:34px;font-size:17px;flex-shrink:0;}
-.tn-top .icon-btn:disabled{opacity:.35}
-.tn-name{flex:1;min-width:120px;max-width:300px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:10px;padding:8px 10px;font-weight:700;}
-.tn-name::placeholder{color:#e8defc}
-.tn-topbtns{display:flex;gap:6px;align-items:center;margin-left:auto;}
-.tn-btn{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 11px;font-weight:700;white-space:nowrap;}
-.tn-btn.tn-primary,.tn-b.tn-primary{background:#ffca28;color:#2b1b00;}
-.tn-sel{background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:10px;padding:8px 6px;font-weight:700;}
-.tn-sel option{color:#111}
-.tn-body{flex:1;min-height:0;display:grid;grid-template-columns:78px 276px minmax(0,1fr) 270px;grid-template-rows:minmax(0,1fr);}
-.tn-tabs{background:#2a1a5e;display:flex;flex-direction:column;gap:2px;padding:6px 4px;overflow-y:auto;}
-.tn-tab{background:transparent;border:0;color:#cdbfff;border-radius:12px;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;}
-.tn-tab span{font-size:21px;line-height:1}.tn-tab b{font-size:9.5px;font-weight:700;text-align:center;line-height:1.1}
-.tn-tab.active{background:linear-gradient(135deg,#7c4dff,#ff7043);color:#fff;}
-.tn-lib,.tn-props{background:#fff;overflow-y:auto;padding:10px;border-right:1px solid #e3dcf7;}
-.tn-props{border-right:0;border-left:1px solid #e3dcf7;}
-.tn-h{display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:14px;margin:2px 0 8px;color:#3b1f9e;gap:6px}
-.tn-h small{font-weight:600;color:#8a80b3;font-size:11px;display:flex;gap:4px;align-items:center}
-.tn-sub{font-weight:800;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;color:#6a55c9;margin:14px 0 6px}
-.tn-sub small{text-transform:none;letter-spacing:0;font-weight:600;color:#9a90bd;margin-left:4px}
-.tn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tn-grid2{grid-template-columns:repeat(2,1fr)}
-.tn-grid4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.tn-grid4 label,.tn-form label{display:flex;flex-direction:column;gap:3px;font-size:11px;font-weight:700;color:#6a62a0}
-.tn-card{background:#f7f4ff;border:2px solid transparent;border-radius:12px;padding:5px 3px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;color:#2b2160;min-width:0}
-.tn-card img{width:100%;max-height:82px;object-fit:contain;pointer-events:none}
-.tn-card span{font-size:10.5px;font-weight:700;text-align:center;line-height:1.15}
-.tn-card:hover{border-color:#b39dff;background:#efe9ff}.tn-card.active{border-color:#7c4dff;background:#e9e0ff}
-.tn-bgcard img,.tn-tplcard img{border-radius:8px;max-height:130px}
-.tn-row{display:flex;align-items:center;gap:6px;margin:8px 0;flex-wrap:wrap}.tn-row label{font-size:11px;font-weight:700;color:#6a62a0}.tn-row input[type=range]{flex:1;min-width:80px}
-.tn-row input[type=color]{width:34px;height:28px;padding:0;border:1px solid #d6ccf5;border-radius:6px;background:#fff}
-#screen-toon input[type=number],#screen-toon input:not([type]),#screen-toon input[type=text],#screen-toon textarea,#screen-toon select.tn-sel2,.tn-form select,.tn-grid4 select,#tnProps select,#tnLib select{width:100%;border:1px solid #d6ccf5;border-radius:8px;padding:6px 7px;background:#fff;color:#1d1740;min-width:0}
-.tn-form{display:flex;flex-direction:column;gap:8px}
-.tn-note{font-size:11.5px;color:#7a71a6;line-height:1.4;margin:6px 0}
-.tn-btnrow{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-.tn-b{background:#efe9ff;color:#3b1f9e;border:0;border-radius:10px;padding:8px 10px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;text-decoration:none}
-.tn-b:hover{background:#e1d6ff}.tn-b.tn-primary:hover{background:#ffd54f}.tn-b:disabled{opacity:.5}
-.tn-rec{background:#e53935!important;color:#fff!important;animation:tnpulse 1s infinite}
-@keyframes tnpulse{50%{opacity:.6}}
-.tn-mini{background:#efe9ff;border:0;border-radius:8px;padding:5px 8px;font-weight:700;color:#3b1f9e;font-size:11.5px;cursor:pointer}
-.tn-x{background:#f0ebff;border:0;border-radius:8px;width:28px;height:28px;cursor:pointer;color:#3b1f9e;font-weight:800;flex-shrink:0}
-.tn-x:hover{background:#e0d5ff}.tn-del{color:#c62828}
-.tn-chips{display:flex;flex-wrap:wrap;gap:5px}
-.tn-chip{background:#f3efff;border:1.5px solid transparent;border-radius:999px;padding:5px 10px;font-weight:700;font-size:11.5px;color:#3b1f9e;cursor:pointer}
-.tn-chip.active{background:#7c4dff;color:#fff}.tn-pre{background:#fff1e8;color:#b23c0a}.tn-pre:hover{background:#ffd9c2}
-.tn-upl,.tn-upl2{cursor:pointer}.tn-upl{display:block;text-align:center;background:#efe9ff;border-radius:10px;padding:8px;font-weight:800;color:#3b1f9e;margin:6px 0}
-.tn-sfx{display:grid;grid-template-columns:1fr 1fr;gap:5px}.tn-sfxrow{display:flex;align-items:center;gap:4px;background:#f7f4ff;border-radius:8px;padding:3px 3px 3px 8px;font-weight:700;font-size:11.5px}.tn-sfxrow span{flex:1}
-.tn-dlg,.tn-anim,.tn-clip{background:#f7f4ff;border:1.5px solid transparent;border-radius:10px;padding:7px;margin:6px 0}
-.tn-dlg.active,.tn-anim.active{border-color:#7c4dff}
-.tn-dlg-h,.tn-anim-h{display:flex;align-items:center;gap:6px;margin-bottom:5px}.tn-dlg-h select{flex:1}.tn-anim-h b{flex:1}.tn-cn{flex:1;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tn-dlg-t{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}.tn-dlg-t label{display:flex;flex-direction:column;font-size:10.5px;font-weight:700;color:#6a62a0;gap:2px}
-.tn-keyrow{display:flex;align-items:center;gap:6px;font-weight:700;margin:4px 0;font-size:11.5px}.tn-keyrow small{flex:1;color:#8a80b3;font-weight:600}
-.tn-layer{display:block;width:100%;text-align:left;background:#f7f4ff;border:1.5px solid transparent;border-radius:8px;padding:6px 8px;margin:3px 0;font-weight:600;color:#2b2160;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tn-layer.active{border-color:#7c4dff;background:#e9e0ff}
-.tn-chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-weight:700;font-size:12px}.tn-chk input{width:auto!important}
-.tn-val{font-size:11.5px;min-width:34px}
-/* centre */
-.tn-center{display:flex;flex-direction:column;min-width:0;min-height:0;background:#d9d2ef}
-.tn-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#cfc6ea 0 25%,#ddd6f1 0 50%) 0 0/22px 22px;overflow:hidden;position:relative}
-#tnCanvas{background:#fff;box-shadow:0 8px 30px rgba(40,20,100,.35);border-radius:4px;touch-action:none;cursor:default}
-.tn-transport{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff;border-top:1px solid #e3dcf7}
-.tn-grow{flex:1}.tn-time{font-weight:800;color:#3b1f9e;font-variant-numeric:tabular-nums;min-width:90px}
-.tn-tbtn{background:#efe9ff;border:0;border-radius:10px;min-width:36px;height:34px;font-weight:800;color:#3b1f9e;cursor:pointer;padding:0 10px}
-.tn-play{background:linear-gradient(135deg,#7c4dff,#ff7043);color:#fff;min-width:46px}
-.tn-propsbtn{display:none}
-/* timeline */
-.tn-tl{height:244px;background:#fff;border-top:2px solid #d9cffa;display:flex;flex-direction:column;flex-shrink:0;min-height:0}
-.tn-scenes{display:flex;align-items:center;gap:10px;padding:6px 10px;background:#f7f4ff;border-bottom:1px solid #e3dcf7;flex-shrink:0;overflow-x:auto}
-.tn-scenechips{display:flex;gap:6px;align-items:center}
-.tn-sc{position:relative;width:var(--w,80px);height:40px;border-radius:9px;overflow:hidden;border:2.5px solid transparent;cursor:pointer;background:#ddd;padding:0;flex-shrink:0}
-.tn-sc img{width:100%;height:100%;object-fit:cover;display:block}.tn-sc b{position:absolute;left:3px;top:2px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:0 5px;font-size:10px}.tn-sc small{position:absolute;right:3px;bottom:2px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:0 4px;font-size:9.5px}
-.tn-sc.active{border-color:#7c4dff;box-shadow:0 0 0 2px #cdbfff}.tn-sc-add{width:40px;background:#e6dcff;color:#5b34d6;font-size:20px;font-weight:800}
-.tn-scenectl{display:flex;gap:5px;align-items:center;margin-left:auto;white-space:nowrap}.tn-dur{font-weight:700;color:#6a62a0;display:flex;align-items:center;gap:4px}.tn-dur input{width:62px!important;padding:4px!important}.tn-tot{font-weight:800;color:#3b1f9e;margin-left:6px}
-.tn-tlscroll{flex:1;overflow:auto;position:relative;min-height:0}
-.tn-tlinner{position:relative;min-height:100%;min-width:100%}
-.tn-ruler{display:flex;height:24px;position:sticky;top:0;z-index:5;background:#faf8ff;border-bottom:1px solid #e3dcf7;cursor:col-resize;touch-action:none}
-.tn-ruler i{position:absolute;top:5px;font-style:normal;font-size:10px;color:#8a80b3;transform:translateX(-50%);pointer-events:none}
-.tn-lbl{position:sticky;left:0;z-index:4;width:118px;flex-shrink:0;background:#faf8ff;border-right:1px solid #e3dcf7;padding:0 6px;font-weight:700;font-size:11px;color:#3b1f9e;display:flex;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;box-sizing:border-box}
-.tn-ruler .tn-lbl{z-index:6;height:24px}
-.tn-trow{display:flex;height:34px;border-bottom:1px solid #f0ecfb}.tn-trow.active{background:#f4eeff}.tn-trow.active .tn-lbl{background:#eadfff}
-.tn-track{position:relative;flex-shrink:0;touch-action:none}
-.tn-bar{position:absolute;top:5px;height:24px;border-radius:7px;color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;overflow:hidden;cursor:grab;opacity:.88;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
-.tn-bar span{padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none;flex:1}
-.tn-bar u,.tn-anim-chip u{position:absolute;top:0;bottom:0;width:9px;cursor:ew-resize;background:rgba(255,255,255,.35)}.tn-bar u:first-child{left:0}.tn-bar u:last-child{right:0}
-.tn-anim-chip{position:absolute;top:2px;height:12px;background:#ffeb3b;color:#4a3b00;border-radius:5px;font-size:8.5px;font-weight:800;padding:0 4px;overflow:hidden;white-space:nowrap;cursor:grab;z-index:2;line-height:12px;border:1px solid #c9a800}
-.tn-anim-chip.active{background:#ff9800;color:#fff}.tn-anim-chip u{right:0;left:auto;width:6px;background:rgba(0,0,0,.2)}
-.tn-key{position:absolute;bottom:3px;width:10px;height:10px;margin-left:-5px;background:#ff1744;transform:rotate(45deg);cursor:ew-resize;z-index:3;border:1px solid #fff}
-.tn-aud{background:#00acc1}.tn-mus{background:#26a69a;cursor:default}.tn-aud u{right:0;width:9px;position:absolute;top:0;bottom:0;background:rgba(255,255,255,.35);cursor:ew-resize}
-.tn-playhead{position:absolute;top:0;bottom:0;width:2px;background:#ff1744;z-index:7;pointer-events:none;box-shadow:0 0 0 1px rgba(255,255,255,.6)}.tn-playhead:before{content:"";position:absolute;left:-6px;top:0;border:7px solid transparent;border-top-color:#ff1744;border-bottom:0}
-.tn-empty{padding:18px;color:#8a80b3;font-weight:600}
-/* hub card on the home screen */
-.tn-homecard{display:flex;gap:12px;align-items:stretch;border-radius:18px;padding:16px;color:#fff;background:linear-gradient(135deg,#ff6a3d 0%,#ff3d81 45%,#7c4dff 100%);box-shadow:var(--shadow-2);position:relative;overflow:hidden}
-.tn-hc-art{display:flex;flex-direction:column;justify-content:space-around;font-size:30px;width:46px;flex-shrink:0;text-align:center}
-.tn-hc-eye{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:#ffe9a8}
-.tn-hc-title{font-family:var(--font-display);font-size:20px;font-weight:800;line-height:1.15;margin-top:2px}
-.tn-hc-sub{font-size:12.5px;opacity:.95;margin:3px 0 10px}
-.tn-hc-btns{display:flex;gap:6px;flex-wrap:wrap}
-.tn-hc-b{border:0;border-radius:999px;padding:8px 12px;font-weight:800;font-size:12px;background:rgba(255,255,255,.22);color:#fff;cursor:pointer}
-.tn-hc-main{background:#fff;color:#c2185b}
-/* modal */
-.tn-modal{position:fixed;inset:0;z-index:300;background:rgba(20,10,50,.55);display:none;align-items:center;justify-content:center;padding:14px}
-.tn-modal.show{display:flex}
-.tn-mbox{background:#fff;border-radius:18px;width:100%;max-width:520px;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.4);color:#1d1740}
-.tn-mh{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(90deg,#7c4dff,#ff7043);color:#fff;font-size:15px}
-.tn-mh .tn-x{background:rgba(255,255,255,.25);color:#fff}
-.tn-mb{padding:14px;overflow-y:auto}
-.tn-mb .tn-note,.tn-mb select,.tn-mb label{font-size:12.5px}
-.tn-mb select{width:100%;border:1px solid #d6ccf5;border-radius:8px;padding:7px}
-.tn-plist{display:flex;flex-direction:column;gap:8px}.tn-proj{display:flex;gap:10px;align-items:center;background:#f7f4ff;border-radius:12px;padding:8px}
-.tn-proj img{width:54px;height:64px;object-fit:cover;border-radius:8px;background:#ddd}.tn-proj div{flex:1;min-width:0}.tn-proj b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tn-proj small{color:#8a80b3}
-.tn-prog{height:14px;border-radius:99px;background:#e8e0ff;overflow:hidden;margin:10px 0}.tn-prog>div{height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff7043);transition:width .15s}
-/* ---------- phone layout ---------- */
-@media (max-width:760px){
-  #screen-toon{font-size:12.5px}
-  .tn-body{display:contents}
-  .tn-top{padding:6px 8px;gap:6px;order:0}
-  .tn-name{max-width:none;min-width:0;padding:6px 8px}
-  .tn-topbtns{width:100%;overflow-x:auto;margin-left:0;padding-bottom:2px}.tn-btn{padding:7px 9px;font-size:12px}
-  .tn-center{order:1;flex:1;min-height:0}
-  .tn-tl{order:2;height:178px}
-  .tn-tabs{order:3;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:4px;flex-shrink:0}
-  .tn-tab{min-width:62px;padding:5px 2px}.tn-tab span{font-size:18px}
-  .tn-lib,.tn-props{position:absolute;left:0;right:0;bottom:calc(54px + env(safe-area-inset-bottom));height:46%;z-index:20;display:none;border:0;border-top:3px solid #7c4dff;border-radius:16px 16px 0 0;box-shadow:0 -10px 30px rgba(40,20,100,.3);padding-bottom:20px}
-  #screen-toon.tn-lib-open .tn-lib{display:block}#screen-toon.tn-props-open .tn-props{display:block}
-  .tn-propsbtn{display:inline-block}
-  .tn-grid{grid-template-columns:repeat(4,1fr)}.tn-grid2{grid-template-columns:repeat(3,1fr)}
-  .tn-scenectl{gap:3px}.tn-tot{display:none}
-  .tn-transport{padding:4px 8px}
-}
-@media (min-width:761px) and (max-width:1100px){.tn-body{grid-template-columns:70px 230px minmax(0,1fr) 230px}}
+        <div class="studio-panel" id="studioPanel">
+          <div class="studio-panel-tabs">
+            <div class="studio-panel-tab active" data-ptab="design" onclick="studioSetPanelTab('design')">Design</div>
+            <div class="studio-panel-tab" data-ptab="layers" onclick="studioSetPanelTab('layers')">Layers</div>
+            <div class="studio-panel-tab" data-ptab="props" onclick="studioSetPanelTab('props')">Edit</div>
+          </div>
 
-.tn-dur .tn-mini{padding:4px 7px}.tn-quick{width:auto!important;padding:4px 6px!important}
-.tn-card img[src^="data"]{max-height:120px}
+          <div class="studio-panel-block active" id="studioPanelDesign">
+            <label class="studio-label">CANVAS SIZE</label>
+            <div class="studio-size-row">
+              <input type="number" id="studioCanvasW" min="50" max="6000" value="1080" onchange="Studio.setCanvasSize()">
+              <span>×</span>
+              <input type="number" id="studioCanvasH" min="50" max="6000" value="1080" onchange="Studio.setCanvasSize()">
+              <span>px</span>
+            </div>
+            <label class="studio-label">RESIZE TO PRESET</label>
+            <select id="studioPresetSel" class="studio-select" onchange="window.StudioTools&&StudioTools.applyPreset(this.value);this.selectedIndex=0;"></select>
+            <label class="studio-label">ALIGN TO PAGE</label>
+            <div class="studio-align-row">
+              <button class="btn btn-outline btn-sm" onclick="Studio.align('left')">⬅︎</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.align('centerH')">↔︎</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.align('right')">➡︎</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.align('top')">⬆︎</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.align('centerV')">↕︎</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.align('bottom')">⬇︎</button>
+            </div>
+            <label class="studio-label">SELECTION</label>
+            <div class="studio-size-row" style="flex-wrap:wrap;gap:8px;">
+              <button class="btn btn-outline btn-sm" onclick="Studio.groupSelection()">⛓️ Group</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.ungroupSelection()">🔗 Ungroup</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.duplicateSelection()">📄 Duplicate</button>
+              <button class="btn btn-outline btn-sm" onclick="Studio.toggleLockSelection()">🔒 Lock</button>
+              <button class="btn btn-outline btn-sm" style="border-color:var(--coral);color:var(--coral);" onclick="Studio.deleteSelection()">🗑 Delete</button>
+            </div>
+            <p class="studio-hint">Shortcuts: Ctrl+Z/Y undo·redo, Ctrl+D duplicate, Ctrl+G group, arrows nudge, Del delete, Ctrl+S save.</p>
+          </div>
+
+          <div class="studio-panel-block" id="studioPanelLayers">
+            <label class="studio-label">LAYERS (top = front)</label>
+            <div id="studioLayersList" class="studio-layers-list"></div>
+          </div>
+
+          <div class="studio-panel-block" id="studioPanelProps">
+            <div id="studioPropsBody"><p class="studio-empty-hint">Tap an object on the canvas to edit it.</p></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Export dialog -->
+      <div class="studio-modal" id="studioExportModal">
+        <div class="studio-modal-card">
+          <h3>Export design</h3>
+          <div class="studio-prop-row"><label>Format</label>
+            <select id="studioExpFormat" class="studio-select" onchange="Studio.updateExportUI()">
+              <option value="png">PNG</option><option value="jpg">JPG</option><option value="pdf">PDF</option><option value="pdfprint">Print-ready PDF (300 DPI)</option>
+            </select></div>
+          <div class="studio-prop-row" id="studioExpScaleRow"><label>Quality</label>
+            <select id="studioExpScale" class="studio-select" onchange="Studio.updateExportUI()">
+              <option value="1">Standard (1×)</option><option value="2">High (2×)</option><option value="3">Ultra (3×)</option><option value="custom">Custom width…</option>
+            </select></div>
+          <div class="studio-prop-row" id="studioExpCustomRow" style="display:none"><label>Width px</label><input type="number" id="studioExpCustomW" value="1920" min="100" max="8000" oninput="Studio.updateExportUI()"></div>
+          <div class="studio-prop-row" id="studioExpQualityRow" style="display:none"><label>JPG quality</label><input type="range" id="studioExpQuality" min="0.5" max="1" step="0.05" value="0.92"></div>
+          <div class="studio-prop-row" id="studioExpTransparentRow"><label>Transparent</label><input type="checkbox" id="studioExpTransparent"></div>
+          <div class="studio-prop-row" id="studioExpPages" style="display:none"><label>All pages</label><input type="checkbox" id="studioExpAllPages" checked></div>
+          <p class="studio-hint" id="studioExpPhys"></p>
+          <p class="studio-hint" id="studioExpInfo"></p>
+          <div class="studio-actions">
+            <button class="btn btn-outline" onclick="Studio.exportDialogClose()">Cancel</button>
+            <button class="btn btn-primary" onclick="Studio.doExport()">Download</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Template preview -->
+      <div class="studio-modal" id="studioPreviewModal">
+        <div class="studio-modal-card">
+          <h3 class="name">Template</h3>
+          <img alt="preview" style="width:100%;max-height:60vh;object-fit:contain;border-radius:10px;background:#eee">
+          <div class="studio-actions">
+            <button class="btn btn-outline" onclick="StudioTpl.closePreview()">Close</button>
+            <button class="btn btn-primary" onclick="StudioTpl.usePreview()">Use this template</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Generic dialog used by the Makers (logo, card, brochure…) and Admin/My designs -->
+      <div class="studio-modal" id="studioDialog"><div class="studio-modal-card wide" id="studioDialogCard"></div></div>
+    </section>
+  </div>
+
+  <div class="bottomnav" id="bottomNav" style="display:none;">
+    <div class="nav-item active" data-nav="home" onclick="goto('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</div>
+    <div class="nav-item" data-nav="marketplace" onclick="goto('marketplace')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Templates</div>
+    <div class="fab" onclick="startBlankPoster()"><svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+    <div class="nav-item" data-nav="dashboard" onclick="goto('dashboard')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></svg>Studio</div>
+    <div class="nav-item" data-nav="profile" onclick="goto('profile')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+  </div>
+</div>
+
+<button id="viewModeToggle" onclick="toggleDesktopView()">🖥️ Desktop View</button>
+<div id="toast"></div>
+<div class="overlay" id="overlay" onclick="closeSheets()"></div>
+
+<div class="sheet" id="sheetForgot">
+  <div class="sheet-handle"></div><div class="sheet-title">Reset your password</div>
+  <p style="font-size:13px;color:var(--muted);margin-top:-6px;">We'll email you a reset link.</p>
+  <div class="field"><label>Email</label><input type="email" id="forgotEmail"></div>
+  <div id="forgotMsg" style="font-size:12.5px;color:var(--teal);margin-bottom:10px;display:none;"></div>
+  <button class="btn btn-primary btn-block" onclick="submitForgot()">Send reset link</button>
+</div>
+
+<div class="sheet" id="sheetSlotEdit">
+  <div class="sheet-handle"></div><div class="sheet-title">Edit this photo</div>
+  <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+    <div class="slot-thumb" id="slotEditPreview" style="width:70px;height:70px;flex-shrink:0;" onclick="selectSlot(pendingSlotIndex)"></div>
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="selectSlot(pendingSlotIndex)">📤 Upload from Device</button>
+  </div>
+  <div id="bgRemoveControls" style="display:flex;gap:8px;margin-bottom:14px;"></div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">OR CHOOSE FROM PRODUCT LIBRARY</label>
+  <div class="sticker-grid" id="slotLibraryGrid" style="margin-bottom:16px;"></div>
+  <button class="btn btn-outline btn-sm btn-block" id="addPriceBoxBtn" style="margin-bottom:12px;" onclick="togglePriceBoxField()">➕ Add Price Box</button>
+  <div id="priceBoxFieldWrap" style="display:none;">
+    <div style="display:flex;gap:10px;">
+      <div class="field" style="flex:1;"><label>MRP</label><input type="text" id="slotMrp" placeholder="₹599" oninput="onSlotPriceFieldInput()"></div>
+      <div class="field" style="flex:1;"><label>Offer Price</label><input type="text" id="slotOfferPrice" placeholder="₹399" oninput="onSlotPriceFieldInput()"></div>
+    </div>
+    <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:8px 0 6px;">MRP BOX COLOR</label>
+    <div class="swatch-row" id="mrpBoxColorSwatches" style="margin-bottom:10px;"></div>
+    <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:8px 0 6px;">OFFER PRICE BOX COLOR</label>
+    <div class="swatch-row" id="offerBoxColorSwatches" style="margin-bottom:14px;"></div>
+  </div>
+  <button class="btn btn-outline btn-sm btn-block" id="addProductNameBtn" style="margin-bottom:12px;" onclick="toggleProductNameField()">➕ Add Product Name</button>
+  <div class="field" id="productNameFieldWrap" style="display:none;">
+    <label>Product Name</label>
+    <input type="text" id="slotOfferText" placeholder="e.g. Sunflower Oil" oninput="onSlotOfferTextInput(this.value)">
+    <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:10px 0 6px;">PRODUCT NAME BOX COLOR</label>
+    <div class="swatch-row" id="productNameBoxColorSwatches" style="margin-bottom:6px;"></div>
+  </div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:12px 0 6px;">PHOTO SIZE (ZOOM INSIDE BOX)</label>
+  <div style="display:flex;gap:8px;margin-bottom:14px;">
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="adjustSlotZoom(0.15)">🔍+ വലുതാക്കുക</button>
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="adjustSlotZoom(-0.15)">🔍− ചെറുതാക്കുക</button>
+  </div>
+
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:12px 0 6px;">PHOTO BOX SIZE (വീതി / നീളം — രണ്ട് സൈഡിലേക്കും)</label>
+  <div style="display:flex;gap:6px;margin-bottom:6px;">
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeSlotBox('w', 1.1)">↔️+ വീതി കൂട്ടുക</button>
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeSlotBox('w', 0.9)">↔️− വീതി കുറയ്ക്കുക</button>
+  </div>
+  <div style="display:flex;gap:6px;margin-bottom:14px;">
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeSlotBox('h', 1.1)">↕️+ നീളം കൂട്ടുക</button>
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizeSlotBox('h', 0.9)">↕️− നീളം കുറയ്ക്കുക</button>
+  </div>
+
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:12px 0 6px;">MOVE MRP / PRICE TAG</label>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px;">
+    <div></div>
+    <button class="btn btn-outline btn-sm" onclick="movePriceTag(0, -0.02)">⬆️</button>
+    <div></div>
+    <button class="btn btn-outline btn-sm" onclick="movePriceTag(-0.02, 0)">⬅️</button>
+    <button class="btn btn-outline btn-sm" onclick="movePriceTag(0, 0.02)">⬇️</button>
+    <button class="btn btn-outline btn-sm" onclick="movePriceTag(0.02, 0)">➡️</button>
+  </div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:8px 0 6px;">RESIZE MRP / PRICE TAG</label>
+  <div style="display:flex;gap:6px;margin-bottom:14px;">
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizePriceTag(1.15)">🔍+ വലുതാക്കുക</button>
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="resizePriceTag(0.87)">🔍− ചെറുതാക്കുക</button>
+  </div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:8px 0 6px;">PRICE TAG SHAPE</label>
+  <div class="font-row" id="priceStyleChips" style="margin-bottom:14px;"></div>
+
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin:12px 0 6px;">MOVE % OFF BADGE</label>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:14px;">
+    <div></div>
+    <button class="btn btn-outline btn-sm" onclick="movePctBadge(0, -0.03)">⬆️</button>
+    <div></div>
+    <button class="btn btn-outline btn-sm" onclick="movePctBadge(-0.03, 0)">⬅️</button>
+    <button class="btn btn-outline btn-sm" onclick="movePctBadge(0, 0.03)">⬇️</button>
+    <button class="btn btn-outline btn-sm" onclick="movePctBadge(0.03, 0)">➡️</button>
+  </div>
+
+  <button class="btn btn-primary btn-block" onclick="saveSlotPrices()">Save Photo Details</button>
+  <div style="display:flex;gap:8px;margin-top:10px;">
+    <button class="btn btn-outline btn-sm" style="flex:1;" onclick="deleteSlotContent()">🗑 Remove Photo</button>
+    <button class="btn btn-outline btn-sm" style="flex:1;border-color:var(--coral);color:var(--coral);" onclick="deleteSlotBox()">🗑 Delete This Box</button>
+  </div>
+</div>
+
+<div class="sheet" id="sheetInlineEdit">
+  <div class="sheet-handle"></div><div class="sheet-title" id="inlineEditTitle">Edit text</div>
+  <div id="inlineEditFields"></div>
+  <button class="btn btn-primary btn-block" onclick="closeSheets()">Done</button>
+</div>
+
+<div class="sheet" id="sheetExport">
+  <div class="sheet-handle"></div><div class="sheet-title">Download poster</div>
+  <div id="inAppBrowserWarning" style="display:none;background:rgba(225,85,59,0.1);border:1px solid rgba(225,85,59,0.3);border-radius:12px;padding:10px 13px;margin-bottom:14px;font-size:12px;color:var(--coral-2);"></div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">SIZE</label>
+  <div class="pill-row" id="sizeChips" style="padding:0;margin:0 0 14px;"></div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">FORMAT</label>
+  <div class="pill-row" id="formatChips" style="padding:0;margin:0 0 14px;"></div>
+  <label style="font-size:11px;font-weight:700;color:var(--muted);display:block;margin-bottom:8px;">QUALITY</label>
+  <div class="pill-row" id="qualityChips" style="padding:0;margin:0 0 18px;"></div>
+  <button class="btn btn-primary btn-block" onclick="doExport()">⬇ Download Now</button>
+  <button class="btn btn-outline btn-block" style="margin-top:10px;" onclick="saveDraft()">Save as Draft</button>
+</div>
+
+<div id="tnModal" class="tn-modal"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<!-- Google Identity Services — only needed if you switch to the native Google "One Tap" /
+     ID-token sign-in flow. The button below uses Supabase's own OAuth redirect flow instead,
+     which needs NO client ID here at all — see the comment above GOOGLE_CLIENT_ID. -->
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fabric@5.3.0/dist/fabric.min.js" onerror="document.write('<script src=&quot;https://unpkg.com/fabric@5.3.0/dist/fabric.min.js&quot;><\/script>')"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
